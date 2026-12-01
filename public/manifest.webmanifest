@@ -1,0 +1,12 @@
+{
+  "name": "Gloria — лист персонажа",
+  "short_name": "Gloria",
+  "description": "Локальный лист персонажа научно-фантастической RPG",
+  "lang": "ru",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#101612",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
