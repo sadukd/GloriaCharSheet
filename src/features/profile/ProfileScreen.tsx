@@ -89,10 +89,6 @@ export function ProfileScreen({
             <input value={character.profile.role} onChange={(e) => field('role', e.target.value)} />
           </label>
           <label>
-            Боевой стиль
-            <input value={character.profile.combatStyle} onChange={(e) => field('combatStyle', e.target.value)} />
-          </label>
-          <label>
             Черты характера <small>Введите через запятую</small>
             <input
               value={character.profile.personality.join(', ')}
