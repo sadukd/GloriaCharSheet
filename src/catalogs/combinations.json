@@ -1,0 +1,61 @@
+[
+  {
+    "id": "osteosynthesis-keratin-fast-fibers",
+    "name": "Остеосинтез + кератиновые включения + быстрые волокна",
+    "description": "Безоружные атаки персонажа в ближнем бою становятся сильнее на бб1.",
+    "requiredAll": ["reinforced-osteosynthesis", "keratin-inclusions", "fast-muscle-fibers"],
+    "effects": []
+  },
+  {
+    "id": "hydrophobic-webbed-swimming",
+    "name": "Гидрофобная секреция + перепонки и плавники",
+    "description": "Скорость перемещения персонажа в воде увеличена в 2 раза (не складывается с бонусом +1 к движению от плавников).",
+    "requiredAll": ["hydrophobic-secretion", "webbing-fins"],
+    "effects": []
+  },
+  {
+    "id": "epidermis-horn-plates",
+    "name": "Утолщённый эпидермис + роговые пластины",
+    "description": "Прочность брони персонажа без экипировки увеличивается на 1.",
+    "requiredAll": ["thickened-epidermis", "horn-plates"],
+    "effects": []
+  },
+  {
+    "id": "accelerated-metabolism-regeneration",
+    "name": "Ускоренный метаболизм + регенерация",
+    "description": "Персонаж имеет 80% шанс (17 или выше на d20) избежать критического состояния от ранений (один раз за партию).",
+    "requiredAll": ["accelerated-metabolism", "regeneration"],
+    "effects": []
+  },
+  {
+    "id": "plasticity-echolocation",
+    "name": "Психологическая пластичность + эхолокация / расширенный слух",
+    "description": "Штрафы за получение урона от звукового оружия из-за эхолокации или слухового диапазона больше не действуют.",
+    "requiredAll": ["psychological-plasticity"],
+    "requiredAny": ["echolocation", "expanded-hearing"],
+    "effects": []
+  },
+  {
+    "id": "magnetic-bioelectricity",
+    "name": "Магнитное чувство + биоэлектричество",
+    "description": "В радиусе 10 метров чувствуется присутствие и количество электроники (импланты противников, камеры, микрофоны и другие шпионские устройства).",
+    "requiredAll": ["magnetic-sense", "bioelectricity"],
+    "effects": []
+  },
+  {
+    "id": "exo-pigment-sun",
+    "name": "Экзотермия + светопоглощающий пигмент",
+    "description": "Вместо экономии 800 ккал организм экономит 1800 ккал за 8 часов под прямыми солнечными лучами.",
+    "requiredAll": ["exothermy", "light-absorbing-pigment"],
+    "effects": [
+      {
+        "id": "exo-pigment-replacement",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -1800,
+        "conditions": ["fullSun"]
+      }
+    ],
+    "replacesEffectIds": ["exothermy-calories", "light-absorbing-pigment-calories"]
+  }
+]

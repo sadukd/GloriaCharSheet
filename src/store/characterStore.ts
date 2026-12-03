@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import type { Character } from '../domain/types';
-import { loadCharacter } from '../infrastructure/storage';
 
 interface CharacterStore {
   character: Character | null;
@@ -8,6 +7,6 @@ interface CharacterStore {
 }
 
 export const useCharacterStore = create<CharacterStore>((set) => ({
-  character: loadCharacter(),
+  character: null,
   setCharacter: (next) => set((state) => ({ character: typeof next === 'function' ? next(state.character) : next })),
 }));

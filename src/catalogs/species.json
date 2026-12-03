@@ -1,0 +1,1790 @@
+[
+  {
+    "id": "alchemist",
+    "geneExchange": {
+      "maxRemovals": 6,
+      "removalMultiple": 2,
+      "grantsPerMultiple": 1
+    },
+    "name": "Алхимик",
+    "description": "Алхимики — продукт бесконечных экспериментов Мира-Лаборатории «Котел», созданные для выживания в хаотичной, постоянно меняющейся биологической среде. Их организм представляет собой идеальную платформу для тестирования и сопротивления самым изощренным патогенам, токсинам и мутагенам.",
+    "innateGeneIds": [
+      "toxin-resistance",
+      "regeneration",
+      "antiseptic-sweat-glands",
+      "filtering-membranes",
+      "psychological-plasticity",
+      "accelerated-metabolism"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Неестественное любопытство",
+      "Прагматичный цинизм",
+      "Адаптивность и гибкость мышления",
+      "Склонность к риску",
+      "Одиночество и непонимание"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "biolyuminestsentsiya",
+            "label": "Биолюминесценция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "bioluminescence"
+              }
+            ]
+          },
+          {
+            "id": "khromatofory",
+            "label": "Хроматофоры",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "chromatophores"
+              }
+            ]
+          },
+          {
+            "id": "uluchshennoe-obonyanie",
+            "label": "Улучшенное обоняние",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "enhanced-smell"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "deprecated": true,
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "helion",
+    "name": "Гелионий",
+    "description": "Гелионии — дети бурь и солнца, созданные для жизни в верхних слоях атмосфер газовых гигантов, где чудовищное давление, убийственная радиация и свирепые ветра являются нормой. Их организм — это воплощение легкости, устойчивости к экстремальным физическим воздействиям и способности извлекать энергию из самой агрессивной среды.",
+    "innateGeneIds": [
+      "skeletal-reduction",
+      "exothermy",
+      "lung-hypertrophy",
+      "light-absorbing-pigment",
+      "radiation-resistance",
+      "vascularization"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Спокойствие в сердце бури",
+      "Широкий взгляд",
+      "Независимость и самодостаточность",
+      "Терпение и принятие",
+      "Тяга к высоте и просторам"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "infrakrasnoe-zrenie",
+            "label": "Инфракрасное зрение",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "infrared-vision"
+              }
+            ]
+          },
+          {
+            "id": "psikhologicheskaya-plastichnost",
+            "label": "Психологическая пластичность",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "psychological-plasticity"
+              }
+            ]
+          },
+          {
+            "id": "biolyuminestsentsiya",
+            "label": "Биолюминесценция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "bioluminescence"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "magnitnye-zakhvaty",
+            "label": "Магнитные захваты",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "magnetic-grips"
+              }
+            ]
+          },
+          {
+            "id": "datchik-radiatsionnogo-fona",
+            "label": "Датчик радиационного фона",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "radiation-background-detector"
+              }
+            ]
+          },
+          {
+            "id": "termoregulyatsionnyy-stabilizator",
+            "label": "Терморегуляционный стабилизатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "thermoregulatory-stabilizer"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "gravitant",
+    "name": "Гравитанец",
+    "description": "Гравитанцы — дети подземелий и сверхтяжелых миров, созданные для жизни под гнетом гравитации, в несколько раз превышающей земную. Их организм — это воплощение мощи, выносливости и несокрушимости, идеально приспособленное для глубоких шахт и горного дела.",
+    "innateGeneIds": [
+      "reinforced-osteosynthesis",
+      "muscle-hypertrophy",
+      "slow-muscle-fibers",
+      "elastic-ligaments",
+      "thickened-epidermis",
+      "lung-reduction"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Неукротимая мощь и выносливость",
+      "Прямолинейность и честность",
+      "Традиционализм и мастерство",
+      "Упрямство и подозрительность к новому",
+      "Гостеприимство и дух товарищества"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "zhirovaya-termoprosloyka",
+            "label": "Жировая термопрослойка",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "fat-thermal-layer"
+              }
+            ]
+          },
+          {
+            "id": "rogovye-plastiny",
+            "label": "Роговые пластины",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "horn-plates"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "gidravlicheskie-myshechnye-usiliteli",
+            "label": "Гидравлические мышечные усилители",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "hydraulic-muscle-boosters"
+              }
+            ]
+          },
+          {
+            "id": "vstroennyy-skaner-okruzhayushchey-sredy",
+            "label": "Встроенный сканер окружающей среды",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "environment-scanner"
+              }
+            ]
+          },
+          {
+            "id": "subdermal-nye-broneplastiny",
+            "label": "Субдермальные бронепластины",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "subdermal-armor-plates"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": [
+      {
+        "id": "beer-symbiote",
+        "questionId": "Q06",
+        "text": "Уникальная адаптация «Пивной симбиот» описана как кишечная бактериальная культура: удваивает калории, получаемые из пищи, и требует +50 г элементов в сутки. Неясно, является ли она удаляемым геном или расовой способностью; симбиоты не автоматизируются до уточнения."
+      }
+    ]
+  },
+  {
+    "id": "ignis",
+    "name": "Игнис",
+    "description": "Игнисы — детище огня и лавы, созданные для существования на планетах, где сама земля пылает. Их организм — это живая термоядерная система, черпающая силу из адского жара и превращающая экстремальную температуру в источник жизни и неукротимой энергии.",
+    "innateGeneIds": [
+      "exothermy",
+      "condenser-thermoplates",
+      "thickened-epidermis",
+      "light-absorbing-pigment",
+      "toxin-resistance"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Неукротимая энергия и вспыльчивость",
+      "Авантюризм и любовь к риску",
+      "Гедонизм",
+      "Щедрость и эмоциональная отходчивость",
+      "Прямолинейность и отсутствие подтекста"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "biolyuminestsentsiya",
+            "label": "Биолюминесценция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "bioluminescence"
+              }
+            ]
+          },
+          {
+            "id": "regeneratsiya",
+            "label": "Регенерация",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "regeneration"
+              }
+            ]
+          },
+          {
+            "id": "yadovitoe-dykhanie",
+            "label": "Ядовитое дыхание",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "poisonous-breath"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "endorfinovyy-diffuzor",
+            "label": "Эндорфиновый диффузор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "endorphin-diffuser"
+              }
+            ]
+          },
+          {
+            "id": "privod-dlya-skrytogo-oruzhiya",
+            "label": "Привод для скрытого оружия",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "concealed-weapon-drive"
+              }
+            ]
+          },
+          {
+            "id": "imitator-golosa",
+            "label": "Имитатор голоса",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "voice-mimic"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["ignis-intrusive-thoughts"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "carbide",
+    "name": "Карбид",
+    "description": "Карбиды — вершина генной инженерии, созданная для покорения негостеприимных углеродных планет. Их организм представляет собой высокоэффективный биохимический реактор, перерабатывающий ядовитую атмосферу и абразивную среду в источник жизни.",
+    "innateGeneIds": [
+      "biochemical-metabolism",
+      "keratin-inclusions",
+      "thickened-epidermis",
+      "filtering-membranes",
+      "toxin-resistance",
+      "light-absorbing-pigment"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Путь Алмаза",
+      "Созерцательный прагматизм",
+      "Осознанная изоляция и самодостаточность",
+      "Невербальная коммуникация и стоицизм",
+      "Мастера-ремесленники"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "usilennyy-osteosintez",
+            "label": "Усиленный остеосинтез",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "reinforced-osteosynthesis"
+              }
+            ]
+          },
+          {
+            "id": "psikhologicheskaya-plastichnost",
+            "label": "Психологическая пластичность",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "psychological-plasticity"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "podkozhnyy-taktil-nyy-sensor",
+            "label": "Подкожный тактильный сенсор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "subdermal-tactile-sensor"
+              }
+            ]
+          },
+          {
+            "id": "sistema-ekstrennogo-myshechnogo-spazma",
+            "label": "Система экстренного мышечного спазма",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "emergency-muscle-spasm-system"
+              }
+            ]
+          },
+          {
+            "id": "neyronnyy-interfeys-most",
+            "label": "Нейронный интерфейс «Мост»",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neural-bridge"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["carbide-faceted-diamond"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "cosmopolitan",
+    "name": "Космополит",
+    "description": "Космополиты являются потомками первых колонистов и наименее генетически модифицированным видом людей. Их адаптация — не биологическая, а технологическая и социальная. Они созданы для жизни в контролируемой, безопасной среде орбитальных станций и идеальных миров. Их организм не имеет специализированных модификаций из базы, что делает их уязвимыми за пределами их среды обитания. Они полагаются на безупречную работу систем жизнеобеспечения, экзокостюмы и технологии.",
+    "innateGeneIds": [],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Урбанизированность и социальность",
+      "Зависимость от технологий",
+      "Прагматизм и системное мышление",
+      "Космофобия/Агорафобия",
+      "Снобизм и консерватизм"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "psikhologicheskaya-plastichnost",
+            "label": "Психологическая пластичность",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "psychological-plasticity"
+              }
+            ]
+          },
+          {
+            "id": "uluchshennoe-obonyanie",
+            "label": "Улучшенное обоняние",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "enhanced-smell"
+              }
+            ]
+          },
+          {
+            "id": "zamedlennyy-metabolizm",
+            "label": "Замедленный метаболизм",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "slow-metabolism"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 2,
+        "minSelections": 2,
+        "maxSelections": 2,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "vstroennyy-komm-link",
+            "label": "Встроенный комм-линк",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "built-in-commlink"
+              }
+            ]
+          },
+          {
+            "id": "neyronnyy-interfeys-most",
+            "label": "Нейронный интерфейс «Мост»",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neural-bridge"
+              }
+            ]
+          },
+          {
+            "id": "infrakrasnyy-detektor",
+            "label": "Инфракрасный детектор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "infrared-detector"
+              }
+            ]
+          },
+          {
+            "id": "remkomplekt",
+            "label": "Ремкомплект",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "wrist-repair-kit"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "75 TR за отказ от выбора",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["cosmopolitan-six-handshakes"],
+    "initialSpeciesState": {
+      "contacts": 3
+    },
+    "unresolvedRules": []
+  },
+  {
+    "id": "cryonid",
+    "name": "Крионид",
+    "description": "Криониды — продукт генной инженерии, созданный для колонизации ледяных шаров и миров с экстремально низкими температурами. Их организм идеально приспособлен к холоду, разряженной атмосфере и жизни в вечной мерзлоте.",
+    "innateGeneIds": [
+      "insulating-coat",
+      "cryoprotective-proteins",
+      "lung-hypertrophy",
+      "oxygen-catalyst",
+      "infrared-vision",
+      "slow-muscle-fibers"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Медлительность и методичность",
+      "Терпеливость и выносливость",
+      "Байки и анекдоты у костра",
+      "Нелюбовь к жару и замкнутым пространствам",
+      "Сильное чувство общности и взаимовыручки"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "zhirovaya-termoprosloyka",
+            "label": "Жировая термопрослойка",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "fat-thermal-layer"
+              }
+            ]
+          },
+          {
+            "id": "izbiratel-nyy-gibernatsionnyy-metabolizm",
+            "label": "Избирательный гибернационный метаболизм",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "hibernation-metabolism"
+              }
+            ]
+          },
+          {
+            "id": "usilennyy-osteosintez",
+            "label": "Усиленный остеосинтез",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "reinforced-osteosynthesis"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "termoregulyatsionnyy-stabilizator",
+            "label": "Терморегуляционный стабилизатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "thermoregulatory-stabilizer"
+              }
+            ]
+          },
+          {
+            "id": "akusticheskiy-lokator",
+            "label": "Акустический локатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "acoustic-locator"
+              }
+            ]
+          },
+          {
+            "id": "vibroklinki",
+            "label": "Виброклинки",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "vibroblades"
+              }
+            ]
+          },
+          {
+            "id": "gemodializnyy-fil-tr-rekuperator",
+            "label": "Гемодиализный фильтр-рекуператор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "hemodialysis-recovery-filter"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "mechanic",
+    "name": "Механик",
+    "description": "Адаптация Механиков — не генетическая, а **кибернетическая**. Их выживание в агрессивной среде обеспечивается набором стандартных имплантов, которые вживляются каждому представителю вида.",
+    "innateGeneIds": [],
+    "innateImplantIds": [
+      "hemodialysis-recovery-filter",
+      "thermoregulatory-stabilizer",
+      "optical-eye-suite",
+      "environment-scanner",
+      "subdermal-armor-plates",
+      "atp-converter"
+    ],
+    "personalityTraits": [
+      "Прагматизм и презрение к \"бесполезному\"",
+      "Коллективизм и корпоративная иерархичность",
+      "Технофилия и уважение к машинам",
+      "Цинизм и стоицизм",
+      "Зависимость и уязвимость"
+    ],
+    "creationRules": [
+      {
+        "id": "implant-sets",
+        "title": "Комплекты киберимплантов",
+        "count": 2,
+        "minSelections": 2,
+        "maxSelections": 2,
+        "options": [
+          {
+            "id": "titanovyy-endoskelet-gidravlicheskie-myshechnye-usiliteli",
+            "label": "Титановый эндоскелет + Гидравлические мышечные усилители",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "titanium-endoskeleton"
+              },
+              {
+                "type": "implant",
+                "id": "hydraulic-muscle-boosters"
+              }
+            ]
+          },
+          {
+            "id": "remkomplekt-taynyy-otsek-v-goleni",
+            "label": "Ремкомплект + Тайный отсек в голени",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "wrist-repair-kit"
+              },
+              {
+                "type": "implant",
+                "id": "hidden-shin-compartment"
+              }
+            ]
+          },
+          {
+            "id": "vibroklinki-privod-dlya-skrytogo-oruzhiya",
+            "label": "Виброклинки + Привод для скрытого оружия",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "vibroblades"
+              },
+              {
+                "type": "implant",
+                "id": "concealed-weapon-drive"
+              }
+            ]
+          },
+          {
+            "id": "obonyatel-nyy-khromatograf-akusticheskiy-lokator",
+            "label": "Обонятельный хроматограф + Акустический локатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "olfactory-chromatograph"
+              },
+              {
+                "type": "implant",
+                "id": "acoustic-locator"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Отказаться от комплекта",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 70
+              },
+              {
+                "type": "resource",
+                "values": {
+                  "stabilitMg": 250
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "oceanid",
+    "name": "Океанид",
+    "description": "Океаниды — продукт высокоцелевой генной инженерии, созданный для колонизации и жизни в глобальных океанах. Их организм идеально приспособлен к высокому давлению, низким температурам, темноте и жизни в трехмерной водной среде.",
+    "innateGeneIds": [
+      "gills",
+      "webbing-fins",
+      "thickened-epidermis",
+      "cryoprotective-proteins",
+      "light-absorbing-pigment",
+      "polarized-vision"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Свободолюбие и независимость",
+      "Коллективизм и общительность",
+      "Спокойствие и неторопливость",
+      "Прагматизм и прямота",
+      "Недоверие к «сухопутным»"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "biolyuminestsentsiya",
+            "label": "Биолюминесценция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "bioluminescence"
+              }
+            ]
+          },
+          {
+            "id": "uluchshennoe-obonyanie",
+            "label": "Улучшенное обоняние",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "enhanced-smell"
+              }
+            ]
+          },
+          {
+            "id": "gidrofobnaya-sekretsiya",
+            "label": "Гидрофобная секреция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "hydrophobic-secretion"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "vstroennyy-komm-link",
+            "label": "Встроенный комм-линк",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "built-in-commlink"
+              }
+            ]
+          },
+          {
+            "id": "ingalyatsionnyy-mikrokompressor",
+            "label": "Ингаляционный микрокомпрессор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "inhalation-microcompressor"
+              }
+            ]
+          },
+          {
+            "id": "akusticheskiy-lokator",
+            "label": "Акустический локатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "acoustic-locator"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["oceanid-speech-of-depths"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "gardener",
+    "name": "Садовод",
+    "description": "Садоводы — это генные инженеры живой природы, созданные для превращения планет в гигантские, сверхэффективные сельскохозяйственные угодья мира «Аграрий». Их организм идеально приспособлен к длительному физическому труду на открытой местности, симбиозу с растениями и нейтрализации агрессивной химической среды, необходимой для ускоренного роста культур.",
+    "innateGeneIds": [
+      "toxin-resistance",
+      "accelerated-metabolism",
+      "ultraviolet-vision",
+      "chemoreception",
+      "antiseptic-sweat-glands",
+      "psychological-plasticity"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Терпеливость и методичность",
+      "Практичный оптимизм и жизнестойкость",
+      "Глубокое уважение к природе и ее циклам",
+      "Непоколебимое спокойствие и стоицизм",
+      "Неконфликтность и общительность"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "regeneratsiya",
+            "label": "Регенерация",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "regeneration"
+              }
+            ]
+          },
+          {
+            "id": "uluchshennoe-obonyanie",
+            "label": "Улучшенное обоняние",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "enhanced-smell"
+              }
+            ]
+          },
+          {
+            "id": "biolyuminestsentsiya",
+            "label": "Биолюминесценция",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "bioluminescence"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "vstroennyy-skaner-okruzhayushchey-sredy",
+            "label": "Встроенный сканер окружающей среды",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "environment-scanner"
+              }
+            ]
+          },
+          {
+            "id": "termoregulyatsionnyy-stabilizator",
+            "label": "Терморегуляционный стабилизатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "thermoregulatory-stabilizer"
+              }
+            ]
+          },
+          {
+            "id": "remkomplekt",
+            "label": "Ремкомплект",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "wrist-repair-kit"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["gardener-gatherer-instinct"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "siphon",
+    "name": "Сифон (Пустынник)",
+    "description": "Сифоны — мастера выживания в безводных пустошах, чей организм превращен в высокоэффективную систему сбора и сохранения влаги. Их культура и физиология — это гимн аскетизму и приспособлению к самой суровой жаре.",
+    "innateGeneIds": [
+      "condenser-thermoplates",
+      "light-absorbing-pigment",
+      "thickened-epidermis",
+      "filtering-membranes",
+      "toxin-resistance",
+      "slow-metabolism"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Крайняя экономность и бережливость",
+      "Невероятное терпение и выносливость",
+      "Прагматизм до цинизма",
+      "Независимость и самодостаточность",
+      "Созерцательность и молчаливость"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "magnitnoe-chuvstvo",
+            "label": "Магнитное чувство",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "magnetic-sense"
+              }
+            ]
+          },
+          {
+            "id": "khromatofory",
+            "label": "Хроматофоры",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "chromatophores"
+              }
+            ]
+          },
+          {
+            "id": "ekzotermiya",
+            "label": "Экзотермия",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "exothermy"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "infrakrasnyy-detektor",
+            "label": "Инфракрасный детектор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "infrared-detector"
+              }
+            ]
+          },
+          {
+            "id": "termoregulyatsionnyy-stabilizator",
+            "label": "Терморегуляционный стабилизатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "thermoregulatory-stabilizer"
+              }
+            ]
+          },
+          {
+            "id": "vstroennyy-skaner-okruzhayushchey-sredy",
+            "label": "Встроенный сканер окружающей среды",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "environment-scanner"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neyrokomp-yuter",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": [],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "umbr",
+    "name": "Умбра",
+    "description": "Умбры — загадочные обитатели планет-сирот, вечных ледяных пустошей, лишенных света звезд. Их организм перестроен для существования в условиях вечного холода, темноты и питания фоновой радиацией. Их тяга к радиоактивным ядрам планет — не просто профессия, а глубинная биологическая потребность.",
+    "innateGeneIds": [
+      "cryoprotective-proteins",
+      "insulating-coat",
+      "radiation-resistance",
+      "slow-metabolism",
+      "infrared-vision",
+      "radiotrophic-metabolism"
+    ],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Абсолютные интроверты и социофобы",
+      "Одержимость целью",
+      "Сверхтерпение и методичность",
+      "Таинственность и недоверие"
+    ],
+    "creationRules": [
+      {
+        "id": "genetic-choice",
+        "title": "Дополнительная генетическая модификация",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "genetic",
+        "options": [
+          {
+            "id": "psikhologicheskaya-plastichnost",
+            "label": "Психологическая пластичность",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "psychological-plasticity"
+              }
+            ]
+          },
+          {
+            "id": "ekholokatsiya",
+            "label": "Эхолокация",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "echolocation"
+              }
+            ]
+          },
+          {
+            "id": "toksinoustoychivost",
+            "label": "Токсиноустойчивость",
+            "grants": [
+              {
+                "type": "gene",
+                "id": "toxin-resistance"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 100 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 1,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "legacyChoice": "implant",
+        "options": [
+          {
+            "id": "datchik-radiatsionnogo-fona",
+            "label": "Датчик радиационного фона",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "radiation-background-detector"
+              }
+            ]
+          },
+          {
+            "id": "vstroennyy-komm-link",
+            "label": "Встроенный комм-линк",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "built-in-commlink"
+              }
+            ]
+          },
+          {
+            "id": "kabel-nye-shchupal-tsa",
+            "label": "Кабельные щупальца",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "cable-tentacles"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "Компенсация 75 TR",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["umbr-silent-vacuum"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  },
+  {
+    "id": "guardian",
+    "name": "Хранитель",
+    "description": "Хранители — единственный вид, не подвергшийся целевой генетической модификации. Они являются эталоном исходной человеческой биологии, сохраненной и взращенной в идеальных условиях Мира-Дома «Анклав». Их сила — в универсальности и стабильности, а слабость — в отсутствии специализации для выживания в экстремальных условиях иной среды.",
+    "innateGeneIds": [],
+    "innateImplantIds": [],
+    "personalityTraits": [
+      "Консерватизм и эталонность",
+      "Умеренность и стабильность",
+      "Дипломатичность и космополитизм",
+      "Уязвимость и осознание хрупкости",
+      "Любопытство к «дикому» космосу"
+    ],
+    "creationRules": [
+      {
+        "id": "implant-choice",
+        "title": "Киберимплант",
+        "count": 2,
+        "minSelections": 2,
+        "maxSelections": 2,
+        "legacyChoice": "implant",
+        "wholeSetCompensationOptionId": "compensation",
+        "options": [
+          {
+            "id": "vstroennyy-komm-link",
+            "label": "Встроенный комм-линк",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "built-in-commlink"
+              }
+            ]
+          },
+          {
+            "id": "optokomplekt",
+            "label": "Оптокомплект",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "optical-eye-suite"
+              }
+            ]
+          },
+          {
+            "id": "biomekhanicheskaya-pechen",
+            "label": "Биомеханическая печень",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "biomechanical-liver"
+              }
+            ]
+          },
+          {
+            "id": "termoregulyatsionnyy-stabilizator",
+            "label": "Терморегуляционный стабилизатор",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "thermoregulatory-stabilizer"
+              }
+            ]
+          },
+          {
+            "id": "compensation",
+            "label": "75 TR за отказ от выбора",
+            "grants": [
+              {
+                "type": "trits",
+                "amount": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurocomputer-choice",
+        "title": "Нейрокомпьютер",
+        "count": 0,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "legacyChoice": "neurocomputer",
+        "options": [
+          {
+            "id": "neurocomputer",
+            "label": "Нейрокомпьютер",
+            "grants": [
+              {
+                "type": "implant",
+                "id": "neurocomputer"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilityIds": ["guardian-pure-genotype"],
+    "initialSpeciesState": {},
+    "unresolvedRules": []
+  }
+]

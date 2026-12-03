@@ -1,15 +1,38 @@
-import type { Character, Effect, GeneCombination, ImplantDefinition, Resources, StatDefinition } from '../types';
+import type {
+  Character,
+  Effect,
+  EffectCondition,
+  GeneCombination,
+  ImplantDefinition,
+  Resources,
+  StatDefinition,
+} from '../types';
 
-export interface EffectSource { id: string; label: string; effect: Effect }
-export interface StatResult { statId: string; value: number; sources: { id: string; label: string; operation: Effect['operation']; amount: number }[]; warnings: string[] }
-
-function conditionApplies(condition: Effect['condition'], context: { fullSun: boolean; hibernation: boolean }) {
-  if (!condition) return true;
-  if (condition === 'notHibernation') return !context.hibernation;
-  return context[condition];
+export interface EffectSource {
+  id: string;
+  label: string;
+  effect: Effect;
+}
+export interface StatResult {
+  statId: string;
+  value: number;
+  sources: { id: string; label: string; operation: Effect['operation']; amount: number }[];
+  warnings: string[];
 }
 
-export function resolveEffects(base: Record<string, number>, sources: EffectSource[], registry: StatDefinition[], context: { fullSun: boolean; hibernation: boolean }): Record<string, StatResult> {
+function conditionApplies(conditions: Effect['conditions'], context: { fullSun: boolean; hibernation: boolean }) {
+  return (conditions ?? []).every((condition: EffectCondition) => {
+    if (condition === 'notHibernation') return !context.hibernation;
+    return context[condition];
+  });
+}
+
+export function resolveEffects(
+  base: Record<string, number>,
+  sources: EffectSource[],
+  registry: StatDefinition[],
+  context: { fullSun: boolean; hibernation: boolean },
+): Record<string, StatResult> {
   const output: Record<string, StatResult> = {};
   const seenSourceIds = new Set<string>();
   const distinctSources = sources.filter((source) => {
@@ -19,11 +42,16 @@ export function resolveEffects(base: Record<string, number>, sources: EffectSour
   });
   for (const stat of registry) {
     let value = base[stat.id] ?? 0;
-    const candidates = distinctSources.filter(({ effect }) => effect.statId === stat.id && conditionApplies(effect.condition, context));
+    const candidates = distinctSources.filter(
+      ({ effect }) => effect.statId === stat.id && conditionApplies(effect.conditions, context),
+    );
     const contributions: StatResult['sources'] = [];
     const warnings: string[] = [];
     const unsupported = candidates.filter(({ effect }) => !stat.allowedOperations.includes(effect.operation));
-    for (const source of unsupported) warnings.push(`Операция «${source.effect.operation}» не разрешена для «${stat.name}» (источник: ${source.label}); эффект пропущен.`);
+    for (const source of unsupported)
+      warnings.push(
+        `Операция «${source.effect.operation}» не разрешена для «${stat.name}» (источник: ${source.label}); эффект пропущен.`,
+      );
     const matching = candidates.filter(({ effect }) => stat.allowedOperations.includes(effect.operation));
     for (const source of matching.filter((entry) => entry.effect.operation === 'add')) {
       value += source.effect.value;
@@ -34,43 +62,94 @@ export function resolveEffects(base: Record<string, number>, sources: EffectSour
       contributions.push({ id: source.id, label: source.label, operation: 'multiply', amount: source.effect.value });
     }
     const overrides = matching.filter((entry) => entry.effect.operation === 'override');
-    if (overrides.length > 1) warnings.push(`Несколько эффектов переопределяют «${stat.name}». Применено последнее значение.`);
-    for (const source of overrides) {
-      value = source.effect.value;
-      contributions.push({ id: source.id, label: source.label, operation: 'override', amount: source.effect.value });
+    const conflictingOverrideValues = new Set(overrides.map((source) => source.effect.value));
+    if (conflictingOverrideValues.size > 1) {
+      warnings.push(`Несколько эффектов переопределяют «${stat.name}». Переопределения не применены (Q08).`);
+    } else {
+      for (const source of overrides) {
+        value = source.effect.value;
+        contributions.push({ id: source.id, label: source.label, operation: 'override', amount: source.effect.value });
+      }
     }
+    value = Math.sign(value) * Math.round(Math.abs(value));
     if (!Number.isFinite(value)) warnings.push('Результат не является конечным числом.');
-    if (stat.id.startsWith('slots') && (!Number.isInteger(value) || value < 0)) warnings.push('Вместимость должна быть целым неотрицательным числом.');
-    if (stat.id.startsWith('daily') && value < 0) warnings.push(`Суточная потребность «${stat.name}» рассчитана отрицательной; требуется проверка правила.`);
+    if (stat.id.startsWith('slots') && (!Number.isInteger(value) || value < 0))
+      warnings.push('Вместимость должна быть целым неотрицательным числом.');
+    if (stat.id.startsWith('daily') && value < 0)
+      warnings.push(`Суточная потребность «${stat.name}» рассчитана отрицательной; требуется проверка правила.`);
     output[stat.id] = { statId: stat.id, value, sources: contributions, warnings };
   }
   return output;
 }
 
-export function geneEffectSources(geneIds: string[], geneCatalog: { id: string; name: string; effects: Effect[] }[], combinations: GeneCombination[], context: { fullSun: boolean; hibernation: boolean }): EffectSource[] {
+export function geneEffectSources(
+  geneIds: string[],
+  geneCatalog: { id: string; name: string; effects: Effect[] }[],
+  combinations: GeneCombination[],
+  context: { fullSun: boolean; hibernation: boolean },
+): EffectSource[] {
   const present = new Set(geneIds);
   const combinationEffects: EffectSource[] = [];
   const replaced = new Set<string>();
   for (const combo of combinations) {
-    if (combo.requiredAll.every((id) => present.has(id)) && (!combo.requiredAny || combo.requiredAny.some((id) => present.has(id)))) {
-      const activeEffects = combo.effects.filter((effect) => conditionApplies(effect.condition, context));
+    if (
+      combo.requiredAll.every((id) => present.has(id)) &&
+      (!combo.requiredAny || combo.requiredAny.some((id) => present.has(id)))
+    ) {
+      const activeEffects = combo.effects.filter((effect) => conditionApplies(effect.conditions, context));
       if (activeEffects.length === 0) continue;
       combo.replacesEffectIds?.forEach((id) => replaced.add(id));
-      combinationEffects.push(...activeEffects.map((effect) => ({ id: `${combo.id}:${effect.id}`, label: combo.name, effect })));
+      combinationEffects.push(
+        ...activeEffects.map((effect) => ({ id: `${combo.id}:${effect.id}`, label: combo.name, effect })),
+      );
     }
   }
-  const regular = geneCatalog.filter((gene) => present.has(gene.id)).flatMap((gene) => gene.effects.filter((effect) => !replaced.has(effect.id) && conditionApplies(effect.condition, context)).map((effect) => ({ id: effect.id, label: gene.name, effect })));
+  const regular = geneCatalog
+    .filter((gene) => present.has(gene.id))
+    .flatMap((gene) =>
+      gene.effects
+        .filter((effect) => !replaced.has(effect.id) && conditionApplies(effect.conditions, context))
+        .map((effect) => ({ id: effect.id, label: gene.name, effect })),
+    );
   return [...regular, ...combinationEffects];
 }
 
 export function resolveImplantActivity(character: Character, definitions: ImplantDefinition[]) {
-  const installed = new Map(character.implants.map((implant) => [implant.definitionId, implant]));
-  return character.implants.map((instance) => {
+  const installedByDefinition = new Map<string, Character['implants']>();
+  for (const instance of character.implants) {
+    const instances = installedByDefinition.get(instance.definitionId) ?? [];
+    installedByDefinition.set(instance.definitionId, [...instances, instance]);
+  }
+  const resolved = new Map<string, { active: boolean; missingDependencies: string[] }>();
+  const evaluating = new Set<string>();
+
+  const evaluate = (instance: Character['implants'][number]): { active: boolean; missingDependencies: string[] } => {
+    const known = resolved.get(instance.id);
+    if (known) return known;
+    if (evaluating.has(instance.id)) {
+      return { active: false, missingDependencies: [instance.definitionId] };
+    }
+    evaluating.add(instance.id);
     const definition = definitions.find((entry) => entry.id === instance.definitionId);
-    const implicitAtpDependency = instance.definitionId !== 'atp-converter' && instance.definitionId !== 'neurocomputer' ? ['atp-converter'] : [];
-    const dependencies = [...new Set([...(definition?.dependencies ?? []), ...implicitAtpDependency])];
-    const missing = dependencies.filter((dependency) => !installed.has(dependency) || installed.get(dependency)?.disabled);
-    return { instanceId: instance.id, definitionId: instance.definitionId, active: !instance.disabled && missing.length === 0, disabled: instance.disabled, missingDependencies: missing };
+    const dependencies = definition?.dependencies ?? [];
+    const missingDependencies: string[] = dependencies.filter(
+      (dependency) => !(installedByDefinition.get(dependency) ?? []).some((candidate) => evaluate(candidate).active),
+    );
+    const result = { active: !instance.disabled && missingDependencies.length === 0, missingDependencies };
+    evaluating.delete(instance.id);
+    resolved.set(instance.id, result);
+    return result;
+  };
+
+  return character.implants.map((instance) => {
+    const state = evaluate(instance);
+    return {
+      instanceId: instance.id,
+      definitionId: instance.definitionId,
+      active: state.active,
+      disabled: instance.disabled,
+      missingDependencies: state.missingDependencies,
+    };
   });
 }
 
@@ -84,25 +163,118 @@ export function dailyNeeds(args: {
 }) {
   const implantStates = resolveImplantActivity(args.character, args.implants);
   const activeIds = new Set(implantStates.filter((entry) => entry.active).map((entry) => entry.instanceId));
-  const sources: EffectSource[] = geneEffectSources(args.character.geneIds, args.genes, args.combinations, args.character.environment);
+  const sources: EffectSource[] = geneEffectSources(
+    args.character.geneIds,
+    args.genes,
+    args.combinations,
+    args.character.environment,
+  );
+  for (const symbiote of args.character.symbiotes) {
+    if (symbiote.dailyCalories > 0)
+      sources.push({
+        id: `${symbiote.id}:calories`,
+        label: `Симбиот: ${symbiote.name}`,
+        effect: {
+          id: `${symbiote.id}:calories`,
+          statId: 'dailyCalories',
+          operation: 'add',
+          value: symbiote.dailyCalories,
+        },
+      });
+    if (symbiote.dailyElementsG > 0)
+      sources.push({
+        id: `${symbiote.id}:elements`,
+        label: `Симбиот: ${symbiote.name}`,
+        effect: {
+          id: `${symbiote.id}:elements`,
+          statId: 'dailyElements',
+          operation: 'add',
+          value: symbiote.dailyElementsG,
+        },
+      });
+  }
   // Aspects are narrative only in the current MVP.
   const installed = new Map(args.character.implants.map((item) => [item.id, item]));
   for (const state of implantStates) {
     const definition = args.implants.find((entry) => entry.id === state.definitionId);
     const instance = installed.get(state.instanceId);
     if (!definition || !instance || !activeIds.has(instance.id)) continue;
-    sources.push(...definition.effects.map((effect) => ({ id: `${instance.id}:${effect.id}`, label: definition.name, effect })));
+    sources.push(
+      ...definition.effects.map((effect) => ({ id: `${instance.id}:${effect.id}`, label: definition.name, effect })),
+    );
   }
-  if (args.character.geneIds.includes('pure-steel')) sources.push({ id: 'pure-steel:stabilit-immunity', label: 'Чистая сталь', effect: { id: 'pure-steel-stabilit-immunity', statId: 'dailyStabilit', operation: 'override', value: 0 } });
+  const hasPureSteel = args.character.geneIds.includes('pure-steel');
   const activeInstances = args.character.implants.filter((item) => activeIds.has(item.id));
-  const unknownStabilit = activeInstances.filter((item) => args.implants.some((definition) => definition.id === item.definitionId && definition.dailyStabilitMg === null));
-  const stabilit = activeInstances.reduce((sum, item) => sum + (args.implants.find((definition) => definition.id === item.definitionId)?.dailyStabilitMg ?? 0), 0);
-  const base = { dailyCalories: args.base.calories, dailyElements: args.base.elementsG, dailyStabilit: stabilit, movementSpeed: 6, naturalArmorLevel: args.character.armorLevel };
-  const resolved = resolveEffects(base, sources, args.registry.filter((stat) => stat.target === 'character'), args.character.environment);
+  const unknownStabilit = activeInstances.filter((item) =>
+    args.implants.some((definition) => definition.id === item.definitionId && definition.dailyStabilitMg === null),
+  );
+  const duplicateGeneIds = args.character.geneIds.filter((id, index, list) => list.indexOf(id) !== index);
+  const implantDefinitionIds = args.character.implants.map((instance) => instance.definitionId);
+  const duplicateImplantIds = implantDefinitionIds.filter((id, index, list) => list.indexOf(id) !== index);
+  const stabilit = activeInstances.reduce(
+    (sum, item) =>
+      sum + (args.implants.find((definition) => definition.id === item.definitionId)?.dailyStabilitMg ?? 0),
+    0,
+  );
+  const base = {
+    dailyCalories: args.base.calories,
+    dailyElements: args.base.elementsG,
+    dailyStabilit: stabilit,
+    movementSpeed: 6,
+    naturalArmorLevel: args.character.armorLevel,
+  };
+  const resolved = resolveEffects(
+    base,
+    sources,
+    args.registry.filter((stat) => stat.target === 'character'),
+    args.character.environment,
+  );
+  if (hasPureSteel)
+    resolved.dailyStabilit = {
+      statId: 'dailyStabilit',
+      value: 0,
+      sources: [{ id: 'pure-steel:stabilit-immunity', label: 'Чистая сталь', operation: 'override', amount: 0 }],
+      warnings: [],
+    };
+  const overrideConflict = ['dailyCalories', 'dailyElements', 'dailyStabilit'].some((statId) =>
+    resolved[statId]?.warnings.some((warning) =>
+      warning.toLocaleLowerCase('ru').includes('переопределения не применены'),
+    ),
+  );
+  const invalidDailyNeeds = ['dailyCalories', 'dailyElements', 'dailyStabilit'].some((statId) => {
+    const value = resolved[statId]?.value;
+    return value !== undefined && (!Number.isFinite(value) || value < 0);
+  });
+  const unresolvedRules = [
+    ...(overrideConflict ? ['conflicting-overrides'] : []),
+    ...(invalidDailyNeeds ? ['invalid-daily-needs'] : []),
+    ...(!hasPureSteel && unknownStabilit.length ? ['unknown-implant-stabilit'] : []),
+    ...(duplicateGeneIds.length || duplicateImplantIds.length ? ['duplicate-modification-effects'] : []),
+  ];
   return {
-    needs: { calories: resolved.dailyCalories?.value ?? args.base.calories, elementsG: resolved.dailyElements?.value ?? args.base.elementsG, stabilitMg: resolved.dailyStabilit?.value ?? stabilit },
+    needs: {
+      calories: resolved.dailyCalories?.value ?? args.base.calories,
+      elementsG: resolved.dailyElements?.value ?? args.base.elementsG,
+      stabilitMg: resolved.dailyStabilit?.value ?? stabilit,
+    },
     breakdown: resolved,
-    warnings: [...Object.values(resolved).flatMap((entry) => entry.warnings), ...(unknownStabilit.length ? [`Не указана суточная стоимость Стабилита для: ${unknownStabilit.map((item) => args.implants.find((definition) => definition.id === item.definitionId)?.name ?? item.definitionId).join(', ')}.`] : [])],
+    warnings: [
+      ...Object.values(resolved).flatMap((entry) => entry.warnings),
+      ...(invalidDailyNeeds
+        ? ['Суточная потребность должна быть конечной и неотрицательной; завершение суток заблокировано.']
+        : []),
+      ...(!hasPureSteel && unknownStabilit.length
+        ? [
+            `Не указана суточная стоимость Стабилита для: ${unknownStabilit.map((item) => args.implants.find((definition) => definition.id === item.definitionId)?.name ?? item.definitionId).join(', ')}. Это блокирует завершение суток (Q03).`,
+          ]
+        : []),
+      ...(duplicateGeneIds.length || duplicateImplantIds.length
+        ? [
+            `Повторяются генетические модификации или импланты (${[...new Set([...duplicateGeneIds, ...duplicateImplantIds])].join(', ')}). Их расчёт не определён (Q12); завершение суток заблокировано до уточнения.`,
+          ]
+        : []),
+    ],
+    unresolvedRules,
     implantStates,
   };
 }
@@ -112,16 +284,28 @@ export function deriveItemStats(character: Character, itemId: string, registry: 
   if (!item) return {};
   const base: Record<string, number> = {};
   if (item.type === 'armor') {
-    base.armorLevel = item.armorLevel; base.armorDurability = item.durability;
-    base.slotsS = item.providedSlots?.S ?? 0; base.slotsM = item.providedSlots?.M ?? 0; base.slotsL = item.providedSlots?.L ?? 0;
+    base.armorLevel = item.armorLevel;
+    base.armorDurability = item.durability;
+    base.slotsS = item.providedSlots?.S ?? 0;
+    base.slotsM = item.providedSlots?.M ?? 0;
+    base.slotsL = item.providedSlots?.L ?? 0;
   } else if (item.type === 'weapon') {
     base.armorPenetration = item.armorPenetration;
-    if (item.ranges?.length === 2) { base.optimalRange = item.ranges[0]; base.maxRange = item.ranges[1]; }
-  }
-  else if (item.type === 'equipment') {
-    base.slotsS = item.providedSlots.S; base.slotsM = item.providedSlots.M; base.slotsL = item.providedSlots.L;
+    if (item.ranges?.length === 2) {
+      base.optimalRange = item.ranges[0];
+      base.maxRange = item.ranges[1];
+    }
+  } else if (item.type === 'equipment') {
+    base.slotsS = item.providedSlots.S;
+    base.slotsM = item.providedSlots.M;
+    base.slotsL = item.providedSlots.L;
   }
   const sources: EffectSource[] = [];
   // Item traits and aspect effects were removed from the MVP model.
-  return resolveEffects(base, sources, registry.filter((stat) => stat.target === 'item'), character.environment);
+  return resolveEffects(
+    base,
+    sources,
+    registry.filter((stat) => stat.target === 'item'),
+    character.environment,
+  );
 }

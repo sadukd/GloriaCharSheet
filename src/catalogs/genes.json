@@ -1,0 +1,945 @@
+[
+  {
+    "id": "reinforced-osteosynthesis",
+    "name": "Усиленный остеосинтез",
+    "category": "Костно-мышечная система",
+    "description": "Кости становятся значительно плотнее и прочнее. Цена: +400 ккал, +30г",
+    "effects": [
+      {
+        "id": "reinforced-osteosynthesis-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 400
+      },
+      {
+        "id": "reinforced-osteosynthesis-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 30
+      }
+    ]
+  },
+  {
+    "id": "keratin-inclusions",
+    "name": "Кератиновые включения",
+    "category": "Костно-мышечная система",
+    "description": "В костях и коже откладываются сверхтвердые минеральные соединения, что дает 50% шанс повысить уровень брони персонажа на 1 без экипировки. Цена: +600 ккал, +50г",
+    "effects": [
+      {
+        "id": "keratin-inclusions-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 600
+      },
+      {
+        "id": "keratin-inclusions-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "id": "flexible-skeleton",
+    "name": "Гибкий скелет",
+    "category": "Костно-мышечная система",
+    "description": "Суставы приобретают повышенную гибкость. Цена: +100 ккал",
+    "effects": [
+      {
+        "id": "flexible-skeleton-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      }
+    ]
+  },
+  {
+    "id": "skeletal-reduction",
+    "name": "Редукция скелета",
+    "category": "Костно-мышечная система",
+    "description": "Общая масса и плотность костей снижается, уменьшая вес персонажа на 10%, но будучи атакованным с вероятностью 50% уровень брони персонажа уменьшится на 1 без экипировки. Цена: -200 ккал, -15г",
+    "effects": [
+      {
+        "id": "skeletal-reduction-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -200
+      },
+      {
+        "id": "skeletal-reduction-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": -15
+      }
+    ]
+  },
+  {
+    "id": "muscle-hypertrophy",
+    "name": "Гипертрофия мышечных волокон",
+    "category": "Костно-мышечная система",
+    "description": "Мышечная масса и сила многократно увеличиваются. Цена: +800 ккал, +40г",
+    "effects": [
+      {
+        "id": "muscle-hypertrophy-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 800
+      },
+      {
+        "id": "muscle-hypertrophy-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 40
+      }
+    ]
+  },
+  {
+    "id": "muscle-atrophy",
+    "name": "Атрофия мышечных волокон",
+    "category": "Костно-мышечная система",
+    "description": "Мускулатура становится менее массивной, но экономной. Цена: -300 ккал, -10г",
+    "effects": [
+      {
+        "id": "muscle-atrophy-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -300
+      },
+      {
+        "id": "muscle-atrophy-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": -10
+      }
+    ]
+  },
+  {
+    "id": "elastic-ligaments",
+    "name": "Эластичные связки",
+    "category": "Костно-мышечная система",
+    "description": "Связки выдерживают экстремальные нагрузки. Цена: +200 ккал, +5г",
+    "effects": [
+      {
+        "id": "elastic-ligaments-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "elastic-ligaments-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "fat-thermal-layer",
+    "name": "Жировая термопрослойка",
+    "category": "Костно-мышечная система",
+    "description": "Формируется мощный слой теплоизолирующего жира. Цена: +450 ккал, +20г",
+    "effects": [
+      {
+        "id": "fat-thermal-layer-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 450
+      },
+      {
+        "id": "fat-thermal-layer-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "fast-muscle-fibers",
+    "name": "Быстрые мышечные волокна",
+    "category": "Костно-мышечная система",
+    "description": "Мышцы для взрывных усилий. Цена: +500 ккал, +15г",
+    "effects": [
+      {
+        "id": "fast-muscle-fibers-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 500
+      },
+      {
+        "id": "fast-muscle-fibers-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "slow-muscle-fibers",
+    "name": "Медленные мышечные волокна",
+    "category": "Костно-мышечная система",
+    "description": "Мышцы для длительной работы, повышается выносливость, что позволяет выполнять долгую и монотонную тяжелую работу. Цена: +300 ккал, +25г",
+    "effects": [
+      {
+        "id": "slow-muscle-fibers-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 300
+      },
+      {
+        "id": "slow-muscle-fibers-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "id": "biochemical-metabolism",
+    "name": "Биохимический метаболизм",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Легкие адаптированы для извлечения энергии из сложных газов (CH4, CO). Энергия берется из атмосферы, но требуются специфические катализаторы Цена: -800 ккал, +50г",
+    "effects": [
+      {
+        "id": "biochemical-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -800
+      },
+      {
+        "id": "biochemical-metabolism-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "id": "lung-hypertrophy",
+    "name": "Гипертрофия лёгких",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Увеличенный объем легких для разряженной атмосферы. Цена: +350 ккал, +10г",
+    "effects": [
+      {
+        "id": "lung-hypertrophy-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 350
+      },
+      {
+        "id": "lung-hypertrophy-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "lung-reduction",
+    "name": "Редукция лёгких",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Легкие уменьшаются, снижая риск баротравмы (устойчивость к высокому давлению). Цена: -100 ккал, -5г",
+    "effects": [
+      {
+        "id": "lung-reduction-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -100
+      },
+      {
+        "id": "lung-reduction-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "gills",
+    "name": "Жабры",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Формируются органы для извлечения кислорода из жидкости. Цена: +200 ккал, +15г",
+    "effects": [
+      {
+        "id": "gills-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "gills-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "filtering-membranes",
+    "name": "Фильтрующие мембраны",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Системы для фильтрации пыли и токсинов. Цена: +150 ккал, +5г",
+    "effects": [
+      {
+        "id": "filtering-membranes-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 150
+      },
+      {
+        "id": "filtering-membranes-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "oxygen-catalyst",
+    "name": "Кислородный катализатор",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Клетки крови эффективнее связывают кислород. Цена: +100 ккал",
+    "effects": [
+      {
+        "id": "oxygen-catalyst-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      }
+    ]
+  },
+  {
+    "id": "anaerobic-metabolism",
+    "name": "Анаэробный метаболизм",
+    "category": "Дыхательная и метаболическая система",
+    "description": "Организм может функционировать без дыхания кислородом, но требуется кратно больше энергии Цена: +1000 ккал.",
+    "effects": [
+      {
+        "id": "anaerobic-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "id": "poisonous-breath",
+    "name": "Ядовитое дыхание",
+    "category": "Дыхательная и метаболическая система",
+    "description": "В легких вырабатываются токсичные соединения, но их объем и концентрация слишком малы, чтобы наносить серьезный урон. Цена: +200 ккал, +20г (на синтез ядов)",
+    "effects": [
+      {
+        "id": "poisonous-breath-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "poisonous-breath-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "thickened-epidermis",
+    "name": "Утолщенный эпидермис",
+    "category": "Покровы тела",
+    "description": "Кожа становится грубой и толстой. Цена: +300 ккал, +25г",
+    "effects": [
+      {
+        "id": "thickened-epidermis-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 300
+      },
+      {
+        "id": "thickened-epidermis-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "id": "bioluminescence",
+    "name": "Биолюминесценция",
+    "category": "Покровы тела",
+    "description": "Кожные покровы производят мягкий свет. Цена: +150 ккал",
+    "effects": [
+      {
+        "id": "bioluminescence-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 150
+      }
+    ]
+  },
+  {
+    "id": "reflective-pigment",
+    "name": "Светоотражающий пигмент",
+    "category": "Покровы тела",
+    "description": "Кожа отражает солнечное излучение. Цена: +50 ккал, +5г",
+    "effects": [
+      {
+        "id": "reflective-pigment-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 50
+      },
+      {
+        "id": "reflective-pigment-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "light-absorbing-pigment",
+    "name": "Светопоглощающий пигмент",
+    "category": "Покровы тела",
+    "description": "Пигментация позволяет поглощать максимум тепла и света солнца. Для полного эффекта экономии энергии нужно быть 8 часов под прямыми солнечными лучами Цена: -200 ккал, +5г",
+    "effects": [
+      {
+        "id": "light-absorbing-pigment-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -200,
+        "conditions": ["fullSun"]
+      },
+      {
+        "id": "light-absorbing-pigment-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "chromatophores",
+    "name": "Хроматофоры",
+    "category": "Покровы тела",
+    "description": "Кожа может менять цвет для маскировки. Маскировка заключается в смене цвета кожи всего тела на одинаковый оттенок, поэтому не дает абсолютной скрытности, но персонажа труднее заметить издалека при слиянии с окружающей средой. Нет ограничений по времени. Цена: +50 ккал",
+    "effects": [
+      {
+        "id": "chromatophores-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "id": "insulating-coat",
+    "name": "Термоизолирующий покров",
+    "category": "Покровы тела",
+    "description": "Формируется густой волосяной покров, чтобы переносить низкие температуры. Цена: +200 ккал, +10г",
+    "effects": [
+      {
+        "id": "insulating-coat-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "insulating-coat-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "hydrophobic-secretion",
+    "name": "Гидрофобная секреция",
+    "category": "Покровы тела",
+    "description": "Кожа покрывается водоотталкивающей смазкой. Цена: +50 ккал, +5г",
+    "effects": [
+      {
+        "id": "hydrophobic-secretion-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 50
+      },
+      {
+        "id": "hydrophobic-secretion-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "condenser-thermoplates",
+    "name": "Спинные термопластины-конденсаторы",
+    "category": "Покровы тела",
+    "description": "Шесть дополнительных отростков на спине в виде складывающихся круглых кожаных пластин, которые раскрываются для сбора влаги из воздуха ночью, а днем - для излучения лишнего тепла, как радиаторы. Цена: +100 ккал, +5г",
+    "effects": [
+      {
+        "id": "condenser-thermoplates-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      },
+      {
+        "id": "condenser-thermoplates-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "antiseptic-sweat-glands",
+    "name": "Антисептические потовые железы",
+    "category": "Покровы тела",
+    "description": "Потовые выделения создают защитный кислый барьер, покрывая тело натуральным антисептиком. Цена: +100 ккал, +10г",
+    "effects": [
+      {
+        "id": "antiseptic-sweat-glands-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      },
+      {
+        "id": "antiseptic-sweat-glands-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "horn-plates",
+    "name": "Роговые пластины",
+    "category": "Покровы тела",
+    "description": "На теле образуются натуральные бронепластины, что повышает уровень брони персонажа без экипировки на 1. Цена: +400 ккал, +35г",
+    "effects": [
+      {
+        "id": "horn-plates-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 400
+      },
+      {
+        "id": "horn-plates-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 35
+      },
+      {
+        "id": "horn-plates-armor",
+        "statId": "naturalArmorLevel",
+        "operation": "add",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "infrared-vision",
+    "name": "Инфракрасное зрение",
+    "category": "Сенсорные системы",
+    "description": "Способность видеть тепловые сигнатуры. Цена: +250 ккал",
+    "effects": [
+      {
+        "id": "infrared-vision-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 250
+      }
+    ]
+  },
+  {
+    "id": "echolocation",
+    "name": "Эхолокация",
+    "category": "Сенсорные системы",
+    "description": "Ориентация в пространстве с помощью звука и более острый слух в целом, но звуковое оружие полностью выводит носителя этого гена из строя на один ход в бою. Цена: +150 ккал",
+    "effects": [
+      {
+        "id": "echolocation-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 150
+      }
+    ]
+  },
+  {
+    "id": "ultraviolet-vision",
+    "name": "Ультрафиолетовое зрение",
+    "category": "Сенсорные системы",
+    "description": "Способность видеть в УФ-спектре. Цена: +100 ккал",
+    "effects": [
+      {
+        "id": "ultraviolet-vision-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      }
+    ]
+  },
+  {
+    "id": "polarized-vision",
+    "name": "Поляризационное зрение",
+    "category": "Сенсорные системы",
+    "description": "Способность видеть направления лучей света. Цена: +100 ккал",
+    "effects": [
+      {
+        "id": "polarized-vision-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      }
+    ]
+  },
+  {
+    "id": "magnetic-sense",
+    "name": "Магнитное чувство",
+    "category": "Сенсорные системы",
+    "description": "Внутренний «компас». Цена: +20 ккал",
+    "effects": [
+      {
+        "id": "magnetic-sense-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "enhanced-smell",
+    "name": "Улучшенное обоняние",
+    "category": "Сенсорные системы",
+    "description": "Позволяет держать в голове до 5 уникальных запахов, чтобы найти по ним любого человека, как собака-ищейка. Цена: +200 ккал, +5г",
+    "effects": [
+      {
+        "id": "enhanced-smell-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "enhanced-smell-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "expanded-hearing",
+    "name": "Расширенный слуховой диапазон",
+    "category": "Сенсорные системы",
+    "description": "Восприятие низко- или высокочастотных звуков и более острый слух в целом, но звуковое оружие полностью выводит носителя этого гена из строя на один ход в бою. Цена: +10 ккал",
+    "effects": [
+      {
+        "id": "expanded-hearing-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "dual-purpose-retina",
+    "name": "Сетчатка двойного назначения",
+    "category": "Сенсорные системы",
+    "description": "Зрение и в темноте (не в абсолютной), и на свету. Цена: +150 ккал",
+    "effects": [
+      {
+        "id": "dual-purpose-retina-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 150
+      }
+    ]
+  },
+  {
+    "id": "chemoreception",
+    "name": "Хеморецепция",
+    "category": "Сенсорные системы",
+    "description": "Феноменальное обоняние, позволяющее анализировать химический состав воздуха и идентифицировать сложные соединения. Позволяет \"учуять\" состав лекарств, ядов, взрывчатки и химических реагентов. Цена: +250 ккал, +15г.",
+    "effects": [
+      {
+        "id": "chemoreception-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 250
+      },
+      {
+        "id": "chemoreception-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "exothermy",
+    "name": "Экзотермия",
+    "category": "Терморегуляция",
+    "description": "Зависимость от внешних источников тепла. Организм получает дополнительную энергию из внешней среды. Цена: -600 ккал",
+    "effects": [
+      {
+        "id": "exothermy-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -600
+      }
+    ]
+  },
+  {
+    "id": "endothermy",
+    "name": "Эндотермия",
+    "category": "Терморегуляция",
+    "description": "Способность самостоятельно поддерживать высокую температуру. Цена: +200 ккал",
+    "effects": [
+      {
+        "id": "endothermy-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      }
+    ]
+  },
+  {
+    "id": "cryoprotective-proteins",
+    "name": "Криопротекторные белки",
+    "category": "Терморегуляция",
+    "description": "Кровь содержит антифриз. Цена: +100 ккал, +15г",
+    "effects": [
+      {
+        "id": "cryoprotective-proteins-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 100
+      },
+      {
+        "id": "cryoprotective-proteins-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "bloodflow-heat-exchanger",
+    "name": "Теплообменник кровотока",
+    "category": "Терморегуляция",
+    "description": "Система сосудов лучше обеспечивает тело теплом. Цена: +50 ккал",
+    "effects": [
+      {
+        "id": "bloodflow-heat-exchanger-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "id": "vascularization",
+    "name": "Васкуляризация",
+    "category": "Терморегуляция",
+    "description": "Густая сеть сосудов для быстрого охлаждения. Цена: +200 ккал, +5г",
+    "effects": [
+      {
+        "id": "vascularization-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 200
+      },
+      {
+        "id": "vascularization-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "hibernation-metabolism",
+    "name": "Избирательный гибернационный метаболизм",
+    "category": "Терморегуляция",
+    "description": "Способность впадать в спячку минимум на 2 суток Цена: -1500 ккал (в состоянии гибернации), +50г (во время бодствования, на поддержание функций)",
+    "effects": [
+      {
+        "id": "hibernation-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -1500,
+        "conditions": ["hibernation"]
+      },
+      {
+        "id": "hibernation-metabolism-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 50,
+        "conditions": ["notHibernation"]
+      }
+    ]
+  },
+  {
+    "id": "heightened-empathy",
+    "name": "Повышенная эмпатия",
+    "category": "Нервная система",
+    "description": "Уплотнение связей в префронтальной и инсулярной коре мозга позволяет практически идеально ощущать эмоции собеседника, улавливая изменения в голосе, манере речи, жестах и пр. (Игрок при любом взаимодействии с NPC может узнать у мастера, какие эмоции он ощущает в данную секунду). Цена: бесплатно, но ПЕРСОНАЖ БОЛЬШЕ НЕ СМОЖЕТ ПРИЧИНЯТЬ ДРУГИМ БОЛЬ БЕЗ УГРОЗЫ СОБСТВЕННОЙ ЖИЗНИ",
+    "effects": []
+  },
+  {
+    "id": "psychological-plasticity",
+    "name": "Психологическая пластичность",
+    "category": "Нервная система",
+    "description": "Мозг адаптируется к сенсорным перегрузкам, а также способен легче переносить тяжелые эмоции или поддаваться на запугивания и другие виды давления. Цена: +400 ккал",
+    "effects": [
+      {
+        "id": "psychological-plasticity-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 400
+      }
+    ]
+  },
+  {
+    "id": "webbing-fins",
+    "name": "Перепонки и плавники",
+    "category": "Другое",
+    "description": "Позволяет эффективно плавать в жидкостях, позволяя персонажу перемещаться в воде на 1м в ход быстрее. Цена: +10г",
+    "effects": [
+      {
+        "id": "webbing-fins-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "radiation-resistance",
+    "name": "Радиационная устойчивость",
+    "category": "Другое",
+    "description": "Клетки восстанавливают повреждения ДНК, давая иммунитет к радиации. Цена: +300 ккал, +20г",
+    "effects": [
+      {
+        "id": "radiation-resistance-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 300
+      },
+      {
+        "id": "radiation-resistance-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "toxin-resistance",
+    "name": "Токсиноустойчивость",
+    "category": "Другое",
+    "description": "Организм нейтрализует и выводит любые яды. Цена: +400 ккал, +25г",
+    "effects": [
+      {
+        "id": "toxin-resistance-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 400
+      },
+      {
+        "id": "toxin-resistance-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "id": "accelerated-metabolism",
+    "name": "Ускоренный метаболизм",
+    "category": "Другое",
+    "description": "Быстрое получение и расходование энергии. Один раз за бой можно ускорить свое перемещение на 1м или получить преимущество в ближнем бою. Цена: +700 ккал",
+    "effects": [
+      {
+        "id": "accelerated-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 700
+      }
+    ]
+  },
+  {
+    "id": "slow-metabolism",
+    "name": "Замедленный метаболизм",
+    "category": "Другое",
+    "description": "Крайне экономный расход энергии, но проверки в ближнем бою происходят всегда со штрафом. Цена: -1000 ккал",
+    "effects": [
+      {
+        "id": "slow-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -1000
+      }
+    ]
+  },
+  {
+    "id": "bioelectricity",
+    "name": "Биоэлектричество",
+    "category": "Другое",
+    "description": "Способность генерировать маломощные электрические разряды (хватит, чтобы держать лампочку в руках освещенной, или подпитывать экзокостюм и прочую электронику до 15 минут подряд в сутки), но нужно каждый день заряжаться от внешнего источника малой мощности Цена: -500 ккал",
+    "effects": [
+      {
+        "id": "bioelectricity-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -500
+      }
+    ]
+  },
+  {
+    "id": "regeneration",
+    "name": "Регенерация",
+    "category": "Другое",
+    "description": "Повышенная скорость заживления ран, благодаря чему раненый (не в критическом состоянии) персонаж может восстановиться без медикаментов. Цена: +300 ккал, +60г",
+    "effects": [
+      {
+        "id": "regeneration-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": 300
+      },
+      {
+        "id": "regeneration-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 60
+      }
+    ]
+  },
+  {
+    "id": "pure-steel",
+    "name": "Чистая сталь",
+    "category": "Другое",
+    "description": "Самая редкая мутация, лишающая носителей киберимплантов зависимости от \"Стабилита\". Появляется сама у 0,1% всех людей. НЕВОСПРОИЗВОДИМА: все попытки изучить эту мутацию заканчивались неудачей, так как от носителей этого гена получали больше сопротивления, чем информации. Цена: бесценно Комбинации усиленный остеосинтез + кератиновые включения + быстрые мышечные волокна = безоружные атаки персонажа в ближнем бою становятся сильнее на бб1 гидрофобная секреция + перепонки и плавники = скорость перемещения персонажа в воде увеличена в 2 раза (не складывается с бонусом +1 к движению от плавников) утолщенный эпидермис + роговые пластины = прочность брони персонажа без экипировки увеличивается на 1 ускоренный метаболизм + регенерация = персонаж имеет 80% шанс (17 или выше на d20) избежать критического состояния от ранений (один раз за партию) психологическая пластичность + эхолокация И/ИЛИ расширенный слуховой диапазон = штрафы за получение урона от звукового оружия из-за эхолокации или слухового диапазона больше не действуют магнитное чувство + биоэлектричество = в радиусе 10 метров чувствуется присутствие и количество электроники (импланты противников, камеры, микрофоны и другие шпионские устройства) экзотермия + светопоглощающий пигмент = вместо экономии 800 ккал организм экономит 1800 ккал за 8 часов под прямыми солнечными лучами",
+    "effects": []
+  },
+  {
+    "id": "radiotrophic-metabolism",
+    "name": "Радиотрофный метаболизм",
+    "category": "Метаболизм",
+    "description": "Организм получает энергию непосредственно из ионизирующего излучения. Цена: -1000 ккал, +50 г элементов. Уникальная мутация Умбр.",
+    "effects": [
+      {
+        "id": "radiotrophic-metabolism-calories",
+        "statId": "dailyCalories",
+        "operation": "add",
+        "value": -1000
+      },
+      {
+        "id": "radiotrophic-metabolism-elements",
+        "statId": "dailyElements",
+        "operation": "add",
+        "value": 50
+      }
+    ]
+  }
+]

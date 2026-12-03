@@ -3,7 +3,7 @@
   "short_name": "Gloria",
   "description": "Локальный лист персонажа научно-фантастической RPG",
   "lang": "ru",
-  "start_url": "./#/home",
+  "start_url": "./#/library",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101411",

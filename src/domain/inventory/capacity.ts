@@ -1,8 +1,11 @@
-import type { Character, Item, Size, SlotCapacity } from '../types';
+import type { Character, Item, Size, SlotCapacity, StatDefinition } from '../types';
 import { deriveItemStats } from '../effects/engine';
-import type { StatDefinition } from '../types';
 
-export function inventoryCapacity(character: Character, registry: StatDefinition[], extraCapacity: Partial<SlotCapacity> = {}): SlotCapacity {
+export function inventoryCapacity(
+  character: Character,
+  registry: StatDefinition[],
+  extraCapacity: Partial<SlotCapacity> = {},
+): SlotCapacity {
   const capacity: SlotCapacity = { S: extraCapacity.S ?? 0, M: extraCapacity.M ?? 0, L: extraCapacity.L ?? 0 };
   for (const item of character.items) {
     const active = item.location === 'equipped' && (item.type === 'equipment' || item.type === 'armor');
@@ -19,9 +22,15 @@ export function inventoryOccupancy(items: Item[]): SlotCapacity {
   return occupied;
 }
 
-export function inventoryStatus(character: Character, registry: StatDefinition[], extraCapacity: Partial<SlotCapacity> = {}) {
+export function inventoryStatus(
+  character: Character,
+  registry: StatDefinition[],
+  extraCapacity: Partial<SlotCapacity> = {},
+) {
   const capacity = inventoryCapacity(character, registry, extraCapacity);
   const occupied = inventoryOccupancy(character.items);
-  const overflow = (['S', 'M', 'L'] as Size[]).flatMap((size) => occupied[size] > capacity[size] ? [{ size, by: occupied[size] - capacity[size] }] : []);
+  const overflow = (['S', 'M', 'L'] as Size[]).flatMap((size) =>
+    occupied[size] > capacity[size] ? [{ size, by: occupied[size] - capacity[size] }] : [],
+  );
   return { capacity, occupied, overflow };
 }
