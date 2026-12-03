@@ -24,6 +24,7 @@ export {
   setResource,
   setTritBalance,
   updateHealth,
+  fullyHeal,
   updateProfile,
   validateCharacterState,
 } from './character/commands';
@@ -33,6 +34,7 @@ export {
   removeItem,
   saveItem,
   setArmorPool,
+  repairArmor,
   setItemEquipped,
 } from './inventory/commands';
 export { applyDamage } from './combat/commands';

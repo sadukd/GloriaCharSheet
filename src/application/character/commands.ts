@@ -94,6 +94,10 @@ export function setMaximumHp(character: Character, maxHp: number): Character {
   return updateHealth(character, { maxHp, currentHp: Math.min(character.health.currentHp, maxHp) });
 }
 
+export function fullyHeal(character: Character): Character {
+  return updateHealth(character, { currentHp: character.health.maxHp, status: '' });
+}
+
 export function replaceImportedCharacter(current: Character, imported: Character): Character {
   return { ...imported, id: current.id };
 }

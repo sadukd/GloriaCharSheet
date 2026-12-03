@@ -5,6 +5,8 @@ import { NumericInput } from '../../shared/ui/NumericInput';
 import {
   adjustInspiration,
   adjustTritBalance,
+  fullyHeal,
+  repairArmor,
   setArmorPool,
   setEnvironment,
   type NeedsReport,
@@ -96,11 +98,6 @@ export function DashboardScreen({
   const [tritDelta, setTritDelta] = useState('');
   const needs = getNeeds(character);
   const dayPreview = previewAdvanceDay(character);
-  const resourceNames: Record<keyof Resources, string> = {
-    calories: 'калории',
-    elementsG: 'элементы',
-    stabilitMg: 'Стабилит',
-  };
   return (
     <>
       <div className="stats-strip">
@@ -185,6 +182,15 @@ export function DashboardScreen({
               {character.health.critical ? 'Критическое состояние' : character.health.status || 'стабильно'}
             </strong>
           </div>
+          <div className="home-status-line">
+            <button
+              className="text-action"
+              disabled={character.health.currentHp === character.health.maxHp && !character.health.status}
+              onClick={() => updateCharacter((current) => fullyHeal(current))}
+            >
+              Полностью вылечить
+            </button>
+          </div>
           <div className="home-status-line status-group-title">
             <span>Броня</span>
           </div>
@@ -262,6 +268,15 @@ export function DashboardScreen({
               {character.armorPoolCurrent} / {armorDurabilityMaximum(character)}
             </strong>
           </div>
+          <div className="home-status-line">
+            <button
+              className="text-action"
+              disabled={character.armorPoolCurrent >= armorDurabilityMaximum(character)}
+              onClick={() => updateCharacter((current) => repairArmor(current))}
+            >
+              Починить броню полностью
+            </button>
+          </div>
         </section>
         <section className="panel compact-panel">
           <div className="eyebrow">ВДОХНОВЕНИЕ</div>
@@ -324,32 +339,30 @@ export function DashboardScreen({
       </div>
       <div className="command-row">
         <div className="environment-checks">
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={character.environment.fullSun}
-              onChange={(e) => updateCharacter((current) => setEnvironment(current, { fullSun: e.target.checked }))}
-            />
+          <button
+            type="button"
+            className="environment-toggle"
+            aria-pressed={character.environment.fullSun}
+            onClick={() =>
+              updateCharacter((current) => setEnvironment(current, { fullSun: !current.environment.fullSun }))
+            }
+          >
             8 часов под прямым солнцем
-          </label>
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={character.environment.hibernation}
-              onChange={(e) => updateCharacter((current) => setEnvironment(current, { hibernation: e.target.checked }))}
-            />
+          </button>
+          <button
+            type="button"
+            className="environment-toggle"
+            aria-pressed={character.environment.hibernation}
+            onClick={() =>
+              updateCharacter((current) => setEnvironment(current, { hibernation: !current.environment.hibernation }))
+            }
+          >
             Состояние гибернации
-          </label>
+          </button>
         </div>
         {needs.unresolvedRules.length > 0 && (
           <div className="warning-note" role="alert">
             {needs.warnings.join(' ')}
-          </div>
-        )}
-        {dayPreview.depleted.length > 0 && (
-          <div className="warning-note" role="alert">
-            После списания суточной нормы запас станет нулевым или отрицательным:{' '}
-            {dayPreview.depleted.map((key) => `${resourceNames[key]} (${dayPreview.next[key]})`).join(', ')}.
           </div>
         )}
         <div className="home-actions">

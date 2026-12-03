@@ -18,6 +18,13 @@ describe('built-in catalogs', () => {
     }
   });
 
+  it('keeps unrelated combination rules out of the Pure Steel gene description', () => {
+    const pureSteel = genes.find((entry) => entry.id === 'pure-steel');
+    expect(pureSteel?.description).toContain('зависимости от "Стабилита"');
+    expect(pureSteel?.description).toContain('Цена: бесценно.');
+    expect(pureSteel?.description).not.toContain('Комбинации');
+  });
+
   it('uses approved singular species names without changing stable IDs', () => {
     const approvedNames = {
       alchemist: 'Алхимик',

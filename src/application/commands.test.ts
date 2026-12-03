@@ -29,7 +29,9 @@ const {
   setTritBalance,
   setEnvironment,
   setMaximumHp,
+  fullyHeal,
   setArmorPool,
+  repairArmor,
   setItemEquipped,
   setImplantDisabled,
   setResource,
@@ -187,6 +189,36 @@ describe('Siphon rules', () => {
     expect(() => setMaximumHp(character, Number.POSITIVE_INFINITY)).toThrow(DomainError);
     const imported = { ...character, id: 'foreign-id' };
     expect(replaceImportedCharacter(character, imported).id).toBe(character.id);
+  });
+
+  it('fully heals health and repairs the shared armor pool without changing notes', () => {
+    const character = {
+      ...created(),
+      health: { currentHp: 1, maxHp: 5, critical: false, status: 'Ранен', notes: 'Старый шрам' },
+      naturalArmorMaxDurability: 2,
+      armorPoolCurrent: 0,
+      items: [
+        {
+          id: 'armor',
+          name: 'Панцирь',
+          description: '',
+          type: 'armor' as const,
+          size: null,
+          location: 'equipped' as const,
+          armorLevel: 1,
+          durability: 1,
+          maxDurability: 3,
+        },
+      ],
+    };
+    expect(fullyHeal(character).health).toEqual({
+      currentHp: 5,
+      maxHp: 5,
+      critical: false,
+      status: '',
+      notes: 'Старый шрам',
+    });
+    expect(repairArmor(character).armorPoolCurrent).toBe(5);
   });
 
   it('validates application state before persistence with a stable domain error', () => {
@@ -448,6 +480,30 @@ describe('Siphon rules', () => {
     };
     expect(getNeeds(pureSteel).needs.stabilitMg).toBe(0);
     expect(getNeeds(pureSteel).unresolvedRules).toEqual([]);
+  });
+
+  it('applies the Guardian stabilit discount only with no genes and fewer than three installed implants', () => {
+    const base = created();
+    const guardian = {
+      ...base,
+      profile: { ...base.profile, speciesId: 'guardian' },
+      geneIds: [],
+      implants: base.implants.slice(0, 2),
+    };
+    expect(guardian.implants).toHaveLength(2);
+    expect(getNeeds(guardian).needs.stabilitMg).toBe(6);
+    expect(getNeeds(guardian).breakdown.dailyStabilit.sources).toContainEqual(
+      expect.objectContaining({ label: 'Чистый генотип', operation: 'multiply', amount: 0.75 }),
+    );
+
+    const withGenes = { ...guardian, geneIds: ['toxin-resistance'] };
+    expect(getNeeds(withGenes).needs.stabilitMg).toBe(8);
+
+    const threeImplants = {
+      ...guardian,
+      implants: base.implants,
+    };
+    expect(getNeeds(threeImplants).needs.stabilitMg).toBe(8);
   });
 
   it('gives pure steel priority over conflicting stabilit overrides', () => {

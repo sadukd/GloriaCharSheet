@@ -41,6 +41,13 @@ export function setArmorPool(character: Character, changes: { current?: number; 
   return { ...character, naturalArmorMaxDurability, armorPoolCurrent: Math.min(current, maximum) };
 }
 
+export function repairArmor(character: Character): Character {
+  return {
+    ...character,
+    armorPoolCurrent: armorDurabilityMaximum(character),
+  };
+}
+
 export function saveItem(character: Character, item: Item): Character {
   const exists = character.items.some((entry) => entry.id === item.id);
   let items: Item[];

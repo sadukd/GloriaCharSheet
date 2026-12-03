@@ -401,6 +401,14 @@ export const abilityDefinitionSchema = z
     category: z.string(),
     speciesId: id,
     resources: z.array(z.object({ id, name: z.string() }).strict()).optional(),
+    stabilitDiscount: z
+      .object({
+        fraction: z.number().finite().min(0).max(1),
+        maxInstalledImplantsExclusive: z.number().int().positive(),
+        requiresNoGenes: z.boolean(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

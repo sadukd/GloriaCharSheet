@@ -11,6 +11,7 @@ export function getNeeds(character: Character, catalogs: CatalogSet) {
     combinations: [...catalogs.combinations],
     implants: [...catalogs.implants],
     registry: [...catalogs.stats],
+    abilities: [...catalogs.abilities],
   });
 }
 

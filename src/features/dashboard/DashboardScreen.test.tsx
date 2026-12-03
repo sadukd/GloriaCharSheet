@@ -49,24 +49,28 @@ describe('DashboardScreen', () => {
     render(<DashboardHarness />);
 
     expect(screen.getByText(/Расход: 1950 ккал\/сут/)).toBeTruthy();
-    await user.click(screen.getByRole('checkbox', { name: /8 часов под прямым солнцем/ }));
+    const sunlight = screen.getByRole('button', { name: /8 часов под прямым солнцем/ });
+    await user.click(sunlight);
     expect(screen.getByText(/Расход: 1750 ккал\/сут/)).toBeTruthy();
+    expect(sunlight.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('keeps hibernation selectable without a gene and applies its effect when the gene exists', async () => {
     const user = userEvent.setup();
     const withoutGene = { ...initialCharacter, geneIds: [], implants: [] };
     render(<DashboardHarness initial={withoutGene} />);
-    const hibernation = screen.getByRole('checkbox', { name: 'Состояние гибернации' });
+    const hibernation = screen.getByRole('button', { name: 'Состояние гибернации' });
     const before = screen.getByText(/Расход: .*ккал\/сут/).textContent;
     await user.click(hibernation);
-    expect((hibernation as HTMLInputElement).checked).toBe(true);
+    expect(hibernation.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText(/Расход: .*ккал\/сут/).textContent).toBe(before);
 
     cleanup();
     const withGene = { ...initialCharacter, geneIds: [...initialCharacter.geneIds, 'hibernation-metabolism'] };
     render(<DashboardHarness initial={withGene} />);
-    await user.click(screen.getByRole('checkbox', { name: 'Состояние гибернации' }));
+    const hibernationWithGene = screen.getByRole('button', { name: 'Состояние гибернации' });
+    await user.click(hibernationWithGene);
+    expect(hibernationWithGene.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText(/Расход: 450 ккал\/сут/)).toBeTruthy();
   });
 
@@ -109,6 +113,22 @@ describe('DashboardScreen', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('restores full healing and armor repair actions', async () => {
+    const user = userEvent.setup();
+    const character = {
+      ...initialCharacter,
+      health: { currentHp: 0, maxHp: 4, critical: true, status: 'Критическое', notes: 'Старая травма' },
+      naturalArmorMaxDurability: 2,
+      armorPoolCurrent: 0,
+    };
+    render(<DashboardHarness initial={character} />);
+
+    await user.click(screen.getByRole('button', { name: 'Полностью вылечить' }));
+    expect(screen.getByText('4/4 HP · стабильно')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Починить броню полностью' }));
+    expect(screen.getByText('2 / 2')).toBeTruthy();
+  });
+
   it('lets the natural armor maximum replace zero and initializes shared durability once', async () => {
     const user = userEvent.setup();
     render(<DashboardHarness />);
@@ -133,12 +153,11 @@ describe('DashboardScreen', () => {
     expect(screen.getByRole('button', { name: /Завершить день/ }).hasAttribute('disabled')).toBe(false);
   });
 
-  it('warns when advancing the day will exhaust or overdraw a resource', () => {
+  it('does not warn when advancing the day will exhaust or overdraw reserves', () => {
     const character = { ...initialCharacter, resources: { calories: 100, elementsG: 100, stabilitMg: 0 } };
     render(<DashboardHarness initial={character} />);
 
-    expect(screen.getByRole('alert').textContent).toContain('калории');
-    expect(screen.getByRole('alert').textContent).toContain('элементы');
+    expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByRole('button', { name: /Завершить день/ }).hasAttribute('disabled')).toBe(false);
   });
 });

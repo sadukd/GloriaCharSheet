@@ -160,6 +160,16 @@ export function dailyNeeds(args: {
   combinations: GeneCombination[];
   implants: ImplantDefinition[];
   registry: StatDefinition[];
+  abilities?: {
+    id: string;
+    name: string;
+    speciesId: string;
+    stabilitDiscount?: {
+      fraction: number;
+      maxInstalledImplantsExclusive: number;
+      requiresNoGenes: boolean;
+    };
+  }[];
 }) {
   const implantStates = resolveImplantActivity(args.character, args.implants);
   const activeIds = new Set(implantStates.filter((entry) => entry.active).map((entry) => entry.instanceId));
@@ -202,6 +212,25 @@ export function dailyNeeds(args: {
     sources.push(
       ...definition.effects.map((effect) => ({ id: `${instance.id}:${effect.id}`, label: definition.name, effect })),
     );
+  }
+  const speciesAbilityDiscount = (args.abilities ?? []).find(
+    (ability) =>
+      ability.speciesId === args.character.profile.speciesId &&
+      ability.stabilitDiscount &&
+      args.character.implants.length < ability.stabilitDiscount.maxInstalledImplantsExclusive &&
+      (!ability.stabilitDiscount.requiresNoGenes || args.character.geneIds.length === 0),
+  );
+  if (speciesAbilityDiscount?.stabilitDiscount) {
+    sources.push({
+      id: `${speciesAbilityDiscount.id}:stabilit-discount`,
+      label: speciesAbilityDiscount.name,
+      effect: {
+        id: `${speciesAbilityDiscount.id}:stabilit-discount`,
+        statId: 'dailyStabilit',
+        operation: 'multiply',
+        value: 1 - speciesAbilityDiscount.stabilitDiscount.fraction,
+      },
+    });
   }
   const hasPureSteel = args.character.geneIds.includes('pure-steel');
   const activeInstances = args.character.implants.filter((item) => activeIds.has(item.id));

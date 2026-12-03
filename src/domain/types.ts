@@ -137,6 +137,11 @@ export interface AbilityDefinition extends NamedDefinition {
   category: string;
   speciesId: Id;
   resources?: { id: Id; name: string }[];
+  stabilitDiscount?: {
+    fraction: number;
+    maxInstalledImplantsExclusive: number;
+    requiresNoGenes: boolean;
+  };
 }
 export interface GeneDefinition extends NamedDefinition {
   category: string;

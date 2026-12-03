@@ -107,13 +107,14 @@ describe('OrganismScreen', () => {
   it('lets characters of any species create and edit descriptive symbiotes', async () => {
     const user = userEvent.setup();
     render(<OrganismHarness />);
+    await user.click(screen.getByRole('button', { name: /Добавить симбиота/ }));
     await user.type(screen.getByLabelText('Название'), 'Кнут');
     await user.type(screen.getByLabelText('Способность / описание'), 'Хватательный отросток');
     await user.clear(screen.getByLabelText('Калории в сутки'));
     await user.type(screen.getByLabelText('Калории в сутки'), '500');
     await user.clear(screen.getByLabelText('Элементы, г/сутки'));
     await user.type(screen.getByLabelText('Элементы, г/сутки'), '50');
-    await user.click(screen.getByRole('button', { name: 'Добавить симбиота' }));
+    await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
     const symbioteRow = screen.getByText('Кнут').closest('article')!;
     expect(within(symbioteRow).getByText('Хватательный отросток')).toBeTruthy();
@@ -121,7 +122,7 @@ describe('OrganismScreen', () => {
     await user.click(within(symbioteRow).getByRole('button', { name: 'Изменить' }));
     await user.clear(screen.getByLabelText('Название'));
     await user.type(screen.getByLabelText('Название'), 'Улучшенный кнут');
-    await user.click(screen.getByRole('button', { name: 'Сохранить симбиота' }));
+    await user.click(screen.getByRole('button', { name: 'Сохранить' }));
     expect(screen.getByText('Улучшенный кнут')).toBeTruthy();
   });
 });

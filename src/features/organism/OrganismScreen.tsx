@@ -6,6 +6,7 @@ import type {
   GeneDefinition,
   ImplantDefinition,
   StatDefinition,
+  Symbiote,
 } from '../../domain/types';
 import {
   addGene,
@@ -22,6 +23,16 @@ import { resolveImplantActivity } from '../../domain/effects/engine';
 import { SearchableSelect } from '../../shared/ui/SearchableSelect';
 
 const amount = (value: number, unit: string) => `${value} ${unit}`;
+type SymbioteDraft = Omit<Symbiote, 'id' | 'dailyCalories' | 'dailyElementsG'> & {
+  dailyCalories: string;
+  dailyElementsG: string;
+};
+const emptySymbioteDraft = (): SymbioteDraft => ({
+  name: '',
+  description: '',
+  dailyCalories: '0',
+  dailyElementsG: '0',
+});
 
 export function OrganismScreen({
   character,
@@ -46,13 +57,9 @@ export function OrganismScreen({
 }) {
   const [geneChoice, setGeneChoice] = useState('');
   const [implantChoice, setImplantChoice] = useState('');
-  const [symbioteDraft, setSymbioteDraft] = useState({
-    name: '',
-    description: '',
-    dailyCalories: '0',
-    dailyElementsG: '0',
-  });
+  const [symbioteDraft, setSymbioteDraft] = useState<SymbioteDraft | null>(null);
   const [editingSymbioteId, setEditingSymbioteId] = useState<string | null>(null);
+  const [symbioteError, setSymbioteError] = useState('');
   const states = resolveImplantActivity(character, [...implants]);
   const presentGenes = new Set(character.geneIds);
   const activeCombinations = geneCombinations.filter(
@@ -62,16 +69,35 @@ export function OrganismScreen({
   );
   const report = getNeeds(character);
   const saveSymbiote = () => {
+    if (!symbioteDraft?.name.trim()) {
+      setSymbioteError('Укажите название симбиота.');
+      return;
+    }
     const input = {
       ...symbioteDraft,
       dailyCalories: Number(symbioteDraft.dailyCalories),
       dailyElementsG: Number(symbioteDraft.dailyElementsG),
     };
+    if (
+      !Number.isFinite(input.dailyCalories) ||
+      input.dailyCalories < 0 ||
+      !Number.isFinite(input.dailyElementsG) ||
+      input.dailyElementsG < 0
+    ) {
+      setSymbioteError('Расход должен быть конечным неотрицательным числом.');
+      return;
+    }
     updateCharacter((current) =>
       editingSymbioteId ? updateSymbiote(current, editingSymbioteId, input) : addSymbiote(current, input),
     );
-    setSymbioteDraft({ name: '', description: '', dailyCalories: '0', dailyElementsG: '0' });
+    setSymbioteDraft(null);
     setEditingSymbioteId(null);
+    setSymbioteError('');
+  };
+  const cancelSymbioteDraft = () => {
+    setSymbioteDraft(null);
+    setEditingSymbioteId(null);
+    setSymbioteError('');
   };
   const speciesAbilities =
     species
@@ -274,6 +300,7 @@ export function OrganismScreen({
                   className="text-action"
                   onClick={() => {
                     setEditingSymbioteId(entry.id);
+                    setSymbioteError('');
                     setSymbioteDraft({
                       name: entry.name,
                       description: entry.description,
@@ -294,67 +321,86 @@ export function OrganismScreen({
             </article>
           ))}
         </div>
-        <form
-          className="catalog-add"
-          onSubmit={(event) => {
-            event.preventDefault();
-            saveSymbiote();
-          }}
-        >
-          <label>
-            Название
-            <input
-              required
-              value={symbioteDraft.name}
-              onChange={(event) => setSymbioteDraft({ ...symbioteDraft, name: event.target.value })}
-            />
-          </label>
-          <label>
-            Способность / описание
-            <textarea
-              value={symbioteDraft.description}
-              onChange={(event) => setSymbioteDraft({ ...symbioteDraft, description: event.target.value })}
-            />
-          </label>
-          <label>
-            Калории в сутки
-            <input
-              type="number"
-              min="0"
-              step="any"
-              required
-              value={symbioteDraft.dailyCalories}
-              onChange={(event) => setSymbioteDraft({ ...symbioteDraft, dailyCalories: event.target.value })}
-            />
-          </label>
-          <label>
-            Элементы, г/сутки
-            <input
-              type="number"
-              min="0"
-              step="any"
-              required
-              value={symbioteDraft.dailyElementsG}
-              onChange={(event) => setSymbioteDraft({ ...symbioteDraft, dailyElementsG: event.target.value })}
-            />
-          </label>
-          <button className="quiet-button" type="submit">
-            {editingSymbioteId ? 'Сохранить симбиота' : 'Добавить симбиота'}
+        {!symbioteDraft && (
+          <button
+            className="primary-button"
+            onClick={() => {
+              setEditingSymbioteId(null);
+              setSymbioteError('');
+              setSymbioteDraft(emptySymbioteDraft());
+            }}
+          >
+            Добавить симбиота <span>＋</span>
           </button>
-          {editingSymbioteId && (
-            <button
-              className="text-action"
-              type="button"
-              onClick={() => {
-                setEditingSymbioteId(null);
-                setSymbioteDraft({ name: '', description: '', dailyCalories: '0', dailyElementsG: '0' });
-              }}
-            >
-              Отмена
-            </button>
-          )}
-        </form>
+        )}
       </section>
+      {symbioteDraft && (
+        <section className="panel">
+          <div className="eyebrow">РЕДАКТОР СИМБИОТА</div>
+          <h2>{editingSymbioteId ? 'Изменить симбиота' : 'Новый симбиот'}</h2>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              saveSymbiote();
+            }}
+          >
+            <div className="item-editor">
+              <label>
+                Название
+                <input
+                  autoFocus
+                  required
+                  value={symbioteDraft.name}
+                  onChange={(event) => setSymbioteDraft({ ...symbioteDraft, name: event.target.value })}
+                />
+              </label>
+              <label>
+                Способность / описание
+                <textarea
+                  rows={2}
+                  value={symbioteDraft.description}
+                  onChange={(event) => setSymbioteDraft({ ...symbioteDraft, description: event.target.value })}
+                />
+              </label>
+              <label>
+                Калории в сутки
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  required
+                  value={symbioteDraft.dailyCalories}
+                  onChange={(event) => setSymbioteDraft({ ...symbioteDraft, dailyCalories: event.target.value })}
+                />
+              </label>
+              <label>
+                Элементы, г/сутки
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  required
+                  value={symbioteDraft.dailyElementsG}
+                  onChange={(event) => setSymbioteDraft({ ...symbioteDraft, dailyElementsG: event.target.value })}
+                />
+              </label>
+            </div>
+            {symbioteError && (
+              <p className="error-note" role="alert">
+                {symbioteError}
+              </p>
+            )}
+            <div className="dialog-actions">
+              <button className="quiet-button" type="button" onClick={cancelSymbioteDraft}>
+                Отмена
+              </button>
+              <button className="primary-button" type="submit">
+                Сохранить
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
       <section className="panel calculation-panel">
         <div className="eyebrow">ПРОСЛЕЖИВАЕМОСТЬ РАСЧЁТА</div>
         <h2>Суточные потребности</h2>
