@@ -10,7 +10,7 @@ const {
   addSymbiote,
   updateSymbiote,
   removeSymbiote,
-  adjustConsumableQuantity,
+  adjustStackQuantity,
   adjustTritBalance,
   addAspect,
   addSkill,
@@ -20,6 +20,7 @@ const {
   consumeItem,
   createSiphon,
   endCombat,
+  fireWeapon,
   getNeeds,
   previewAdvanceDay,
   removeAspect,
@@ -37,6 +38,7 @@ const {
   setResource,
   saveItem,
   removeSkill,
+  reloadWeapon,
   setGameDay,
   startSession,
   useSkill,
@@ -257,10 +259,10 @@ describe('Siphon rules', () => {
     };
     const withFood = saveItem(character, food);
     expect(withFood.items).toEqual([food]);
-    expect(adjustConsumableQuantity(withFood, 'food', -1).items[0]).toMatchObject({ quantity: 1 });
-    expect(adjustConsumableQuantity(withFood, 'food', -9).items[0]).toMatchObject({ quantity: 1 });
-    expect(() => adjustConsumableQuantity(withFood, 'food', 0.5)).toThrow(DomainError);
-    expect(() => adjustConsumableQuantity(withFood, 'missing-item', 1)).toThrow(DomainError);
+    expect(adjustStackQuantity(withFood, 'food', -1).items[0]).toMatchObject({ quantity: 1 });
+    expect(adjustStackQuantity(withFood, 'food', -9).items[0]).toMatchObject({ quantity: 0 });
+    expect(() => adjustStackQuantity(withFood, 'food', 0.5)).toThrow(DomainError);
+    expect(() => adjustStackQuantity(withFood, 'missing-item', 1)).toThrow(DomainError);
     expect(() => setItemEquipped(withFood, 'food', true)).toThrow(DomainError);
     expect(() => setItemEquipped(withFood, 'missing-item', true)).toThrow(DomainError);
     expect(saveItem(withFood, { ...food, name: 'Изменённый паёк' }).items[0]).toMatchObject({
@@ -747,7 +749,7 @@ describe('Siphon rules', () => {
     expect(result.character.resources.calories).toBe(character.resources.calories + 500);
   });
 
-  it('uses a single consumable, updates reserves, frees its slot and prevents reuse', () => {
+  it('uses a single consumable and keeps the stack at zero', () => {
     const character = {
       ...created(),
       items: [
@@ -766,8 +768,38 @@ describe('Siphon rules', () => {
     expect(used.success).toBe(true);
     if (!used.success) return;
     expect(used.character.resources.calories).toBe(character.resources.calories + 500);
-    expect(used.character.items).toHaveLength(0);
+    expect(used.character.items).toHaveLength(1);
+    expect(used.character.items[0]).toMatchObject({ quantity: 0 });
     expect(consumeItem(used.character, 'food').success).toBe(false);
+  });
+
+  it('fires one round and reloads a partial amount from the inventory stack', () => {
+    const weapon = {
+      id: 'weapon',
+      name: 'Пистолет',
+      description: '',
+      type: 'weapon' as const,
+      size: 'S' as const,
+      location: 'stored' as const,
+      armorPenetration: 0,
+      ammo: { current: 2, max: 6, type: '9 мм' },
+    };
+    let character = saveItem(created(), weapon);
+    character = fireWeapon(character, 'weapon');
+    expect(character.items.find((item) => item.id === 'weapon')).toMatchObject({ ammo: { current: 1, max: 6 } });
+    character = saveItem(character, { ...weapon, ammo: { ...weapon.ammo, current: 0 } });
+    character = {
+      ...character,
+      items: character.items.map((item) => (item.type === 'consumable' ? { ...item, quantity: 3 } : item)),
+    };
+    const reloaded = reloadWeapon(character, 'weapon');
+    expect(reloaded.success).toBe(true);
+    if (!reloaded.success) return;
+    expect(reloaded.character.items.find((item) => item.id === 'weapon')).toMatchObject({
+      ammo: { current: 3, max: 6 },
+    });
+    expect(reloaded.character.items.find((item) => item.type === 'consumable')).toMatchObject({ quantity: 0 });
+    expect(() => fireWeapon(reloaded.character, 'weapon')).not.toThrow();
   });
 });
 

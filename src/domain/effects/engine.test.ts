@@ -265,6 +265,7 @@ describe('effect resolution', () => {
           description: '',
           type: 'weapon' as const,
           armorPenetration: 1,
+          ammo: { current: 4, max: 6, type: '9 мм' },
           ranges: [4, 10],
           size: 'M' as const,
           location: 'equipped' as const,
@@ -278,6 +279,10 @@ describe('effect resolution', () => {
     const threeStats = deriveItemStats(three, 'three', [...statRegistry]);
     expect(threeStats.optimalRange.value).toBe(0);
     expect(threeStats.maxRange.value).toBe(0);
+    const melee = { ...base, items: [{ ...two.items[0], id: 'melee', ammo: undefined, ranges: undefined }] };
+    const meleeStats = deriveItemStats(melee, 'melee', [...statRegistry]);
+    expect(meleeStats.optimalRange.value).toBe(1);
+    expect(meleeStats.maxRange.value).toBe(1);
   });
 
   it('propagates a disabled dependency through an implant dependency chain', () => {

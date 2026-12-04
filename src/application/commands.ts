@@ -11,6 +11,7 @@ import * as organism from './organism/commands';
 export type { CatalogSet } from './catalogs';
 export type { CharacterCreation } from './creation/commands';
 export type { ConsumeResult } from './inventory/commands';
+export type { ReloadResult } from './inventory/commands';
 export type { NeedsReport } from './metabolism/commands';
 export { createCharacter, createSiphon } from './creation/commands';
 export { advanceDay, getNeeds, previewAdvanceDay } from './metabolism/commands';
@@ -29,7 +30,9 @@ export {
   validateCharacterState,
 } from './character/commands';
 export {
-  adjustConsumableQuantity,
+  adjustStackQuantity,
+  fireWeapon,
+  reloadWeapon,
   consumeItem,
   removeItem,
   saveItem,

@@ -63,6 +63,7 @@ export function saveItem(character: Character, item: Item): Character {
       location: 'slotless',
       quantity: item.ammo.max,
       resources: { calories: 0, elementsG: 0, stabilitMg: 0 },
+      ammunitionType: item.ammo.type ?? '',
     };
     items = [...character.items, item, ammunition];
   } else {
@@ -76,20 +77,66 @@ export function saveItem(character: Character, item: Item): Character {
   };
 }
 
-export function adjustConsumableQuantity(character: Character, itemId: string, delta: number): Character {
+export function adjustStackQuantity(character: Character, itemId: string, delta: number): Character {
   if (!Number.isInteger(delta))
     throw new DomainError('INVALID_ITEM_QUANTITY_CHANGE', 'Изменение количества должно быть целым числом.');
   const target = character.items.find((item) => item.id === itemId);
   if (!target) throw new DomainError('UNKNOWN_ITEM', `Предмет «${itemId}» не найден.`);
-  if (target.type !== 'consumable')
-    throw new DomainError('INVALID_ITEM_QUANTITY_CHANGE', 'Количество можно менять только у расходников.');
+  if (target.type !== 'consumable' && target.type !== 'misc')
+    throw new DomainError(
+      'INVALID_ITEM_QUANTITY_CHANGE',
+      'Количество можно менять только у расходников и предметов типа «Прочее».',
+    );
   return {
     ...character,
     items: character.items.map((item) =>
-      item.id === itemId && item.type === 'consumable'
-        ? { ...item, quantity: Math.max(1, (item.quantity ?? 1) + delta) }
+      item.id === itemId && (item.type === 'consumable' || item.type === 'misc')
+        ? { ...item, quantity: Math.max(0, (item.quantity ?? 1) + delta) }
         : item,
     ),
+  };
+}
+
+export function fireWeapon(character: Character, itemId: string): Character {
+  const weapon = character.items.find((item) => item.id === itemId);
+  if (!weapon || weapon.type !== 'weapon') throw new DomainError('UNKNOWN_WEAPON', `Оружие «${itemId}» не найдено.`);
+  if (!weapon.ammo || weapon.ammo.max === 0)
+    throw new DomainError('WEAPON_HAS_NO_AMMO', 'Это оружие не использует боеприпасы.');
+  if (weapon.ammo.current === 0) throw new DomainError('WEAPON_EMPTY', 'В оружии нет патронов. Перезарядите его.');
+  return {
+    ...character,
+    items: character.items.map((item) =>
+      item.id === itemId && item.type === 'weapon'
+        ? { ...item, ammo: { ...item.ammo!, current: item.ammo!.current - 1 } }
+        : item,
+    ),
+  };
+}
+
+export type ReloadResult = { success: true; character: Character } | { success: false; reason: string };
+export function reloadWeapon(character: Character, itemId: string): ReloadResult {
+  const weapon = character.items.find((item) => item.id === itemId);
+  if (!weapon || weapon.type !== 'weapon' || !weapon.ammo || weapon.ammo.max === 0)
+    return { success: false, reason: 'Оружие не использует боеприпасы.' };
+  if (weapon.ammo.current > 0) return { success: false, reason: 'Перезарядка доступна, когда магазин пуст.' };
+  const ammunition = character.items.find(
+    (item) => item.type === 'consumable' && item.ammunitionType === (weapon.ammo!.type ?? ''),
+  );
+  if (!ammunition || (ammunition.quantity ?? 1) === 0)
+    return { success: false, reason: `В инвентаре нет патронов типа «${weapon.ammo.type ?? ''}».` };
+  const loaded = Math.min(weapon.ammo.max, ammunition.quantity ?? 1);
+  return {
+    success: true,
+    character: {
+      ...character,
+      items: character.items.map((item) => {
+        if (item.id === weapon.id && item.type === 'weapon')
+          return { ...item, ammo: { ...item.ammo!, current: loaded } };
+        if (item.id === ammunition.id && item.type === 'consumable')
+          return { ...item, quantity: (item.quantity ?? 1) - loaded };
+        return item;
+      }),
+    },
   };
 }
 
@@ -105,6 +152,9 @@ export function consumeItem(character: Character, itemId: string): ConsumeResult
     (entry): entry is Extract<Item, { type: 'consumable' }> => entry.id === itemId && entry.type === 'consumable',
   );
   if (!item) return { success: false, reason: 'Расходник не найден или уже использован.' };
+  if (item.ammunitionType !== undefined)
+    return { success: false, reason: 'Боеприпасы расходуются при стрельбе или перезарядке.' };
+  if ((item.quantity ?? 1) === 0) return { success: false, reason: 'Количество расходника равно нулю.' };
   const resources: Resources = {
     calories: character.resources.calories + item.resources.calories,
     elementsG: character.resources.elementsG + item.resources.elementsG,
@@ -115,14 +165,9 @@ export function consumeItem(character: Character, itemId: string): ConsumeResult
     character: {
       ...character,
       resources,
-      items:
-        (item.quantity ?? 1) > 1
-          ? character.items.map((entry) =>
-              entry.id === item.id && entry.type === 'consumable'
-                ? { ...entry, quantity: (entry.quantity ?? 1) - 1 }
-                : entry,
-            )
-          : character.items.filter((entry) => entry.id !== item.id),
+      items: character.items.map((entry) =>
+        entry.id === item.id && entry.type === 'consumable' ? { ...entry, quantity: (entry.quantity ?? 1) - 1 } : entry,
+      ),
     },
   };
 }

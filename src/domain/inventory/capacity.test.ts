@@ -24,7 +24,6 @@ const item = (id: string, overrides: Partial<Item> = {}): Item =>
     size: 'S',
     location: 'stored',
     quantity: 1,
-    details: '',
     ...overrides,
   }) as Item;
 

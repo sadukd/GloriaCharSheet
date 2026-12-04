@@ -35,6 +35,7 @@ export type ItemBase = {
   size: Size | null;
   location: 'stored' | 'equipped' | 'slotless';
   quantity?: number;
+  traits?: Trait[];
   notes?: string;
 };
 export type Item = ItemBase &
@@ -47,8 +48,8 @@ export type Item = ItemBase &
       }
     | { type: 'armor'; armorLevel: number; durability: number; maxDurability: number; providedSlots?: SlotCapacity }
     | { type: 'equipment'; providedSlots: SlotCapacity }
-    | { type: 'consumable'; resources: Resources }
-    | { type: 'misc'; details?: string }
+    | { type: 'consumable'; resources: Resources; ammunitionType?: string }
+    | { type: 'misc' }
   );
 
 export interface InstalledImplant {

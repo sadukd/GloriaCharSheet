@@ -31,18 +31,19 @@ type Trait = Named & { type: 'descriptive' };
 type Aspect = Named;
 type Skill = Named & { type: 'descriptive'; maxUses: number; remainingUses: number; resetTrigger: ResetTrigger };
 interface BaseItem extends Named {
-  quantity?: number; // units inside one container; does not change slot occupancy
+  quantity?: number; // nonnegative stack count; 0 remains in inventory; does not change slot occupancy
+  traits?: Trait[]; // player-authored, descriptive only
   size: Size | null;
   location: Location;
   notes?: string;
 }
 type Item = BaseItem &
   (
-    | { type: 'weapon'; armorPenetration: number; ammo?: { current: number; max: number }; ranges?: number[] }
+    | { type: 'weapon'; armorPenetration: number; ammo?: { current: number; max: number; type?: string }; ranges?: number[] }
     | { type: 'armor'; armorLevel: number; durability: number; maxDurability: number; providedSlots?: SlotCapacity }
     | { type: 'equipment'; providedSlots: SlotCapacity }
-    | { type: 'consumable'; resources: Resources }
-    | { type: 'misc'; details?: string }
+    | { type: 'consumable'; resources: Resources; ammunitionType?: string }
+    | { type: 'misc' }
   );
 interface InstalledImplant {
   id: Id;
@@ -146,6 +147,8 @@ type CreationGrant =
 Эффекты имеют стабильный ID; комбинации генов ссылаются на ID замещаемых эффектов. Полные исходные описания сохраняются, даже если числовой эффект не реализован. Реестр включает dailyCalories, dailyElements, dailyStabilit, armorLevel, armorDurability, naturalArmorLevel, movementSpeed, slotsS/M/L, armorPenetration, optimalRange, maxRange. Разделять показатели предмета и персонажа; не позволять аспекту менять произвольное оружие без выбора цели.
 
 ## Представление инвентаря
+
+У всех предметов могут быть пользовательские `traits` с именем и описанием; они только описательные и не участвуют в механических расчётах. `quantity` — неотрицательное количество стека; при достижении 0 предмет сохраняется. Для предметов типа `misc` используется общее поле `description`, отдельного поля `details` нет. У оружия с боеприпасами показываются дистанции и доступны выстрел/перезарядка; выстрел расходует один патрон, а перезарядка пустого магазина списывает из инвентаря до максимума или до доступного количества патронов типа `ammunitionType`. Оружие без боеприпасов не имеет поля дистанции, а внутренние `optimalRange` и `maxRange` равны 1.
 
 В MVP хранить список экземпляров с размещением, вычислять группы слотов по размеру. Конкретные пронумерованные позиции не нужны, если мастер не требует привязки к подсумку. Предмет с size=null занимает ноль; надетый предмет занимает ноль; stored с размером занимает один. При переполнении сохранять все предметы и отображать превышение. Патроны в упаковке — один предмет; отдельное число количества допустимо для отображения, не равно числу слотов.
 

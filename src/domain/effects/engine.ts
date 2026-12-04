@@ -320,7 +320,10 @@ export function deriveItemStats(character: Character, itemId: string, registry: 
     base.slotsL = item.providedSlots?.L ?? 0;
   } else if (item.type === 'weapon') {
     base.armorPenetration = item.armorPenetration;
-    if (item.ranges?.length === 2) {
+    if (!item.ammo || item.ammo.max === 0) {
+      base.optimalRange = 1;
+      base.maxRange = 1;
+    } else if (item.ranges?.length === 2) {
       base.optimalRange = item.ranges[0];
       base.maxRange = item.ranges[1];
     }
@@ -330,7 +333,7 @@ export function deriveItemStats(character: Character, itemId: string, registry: 
     base.slotsL = item.providedSlots.L;
   }
   const sources: EffectSource[] = [];
-  // Item traits and aspect effects were removed from the MVP model.
+  // Item traits are descriptive; they do not contribute mechanical effects.
   return resolveEffects(
     base,
     sources,

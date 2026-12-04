@@ -1,6 +1,13 @@
 import { useState } from 'react';
-import type { Character, Item, StatDefinition } from '../../domain/types';
-import { adjustConsumableQuantity, saveItem, type ConsumeResult, type NeedsReport } from '../../application/commands';
+import type { Character, Item, StatDefinition, Trait } from '../../domain/types';
+import {
+  adjustStackQuantity,
+  fireWeapon,
+  reloadWeapon,
+  saveItem,
+  type ConsumeResult,
+  type NeedsReport,
+} from '../../application/commands';
 import { deriveItemStats } from '../../domain/effects/engine';
 import { inventoryStatus } from '../../domain/inventory/capacity';
 import { NumericInput } from '../../shared/ui/NumericInput';
@@ -11,8 +18,8 @@ function itemStatSummary(item: Item) {
   if (item.type === 'weapon')
     return [
       `ББ ${item.armorPenetration}`,
-      ...(item.ranges?.length ? [`дистанции: ${item.ranges.join(' / ')}`] : []),
-      ...(item.ammo
+      ...(item.ammo && item.ammo.max > 0 && item.ranges?.length ? [`дистанции: ${item.ranges.join(' / ')}`] : []),
+      ...(item.ammo && item.ammo.max > 0
         ? [`боеприпасы ${item.ammo.current}/${item.ammo.max}${item.ammo.type ? ` · ${item.ammo.type}` : ''}`]
         : []),
     ].join(' · ');
@@ -20,7 +27,7 @@ function itemStatSummary(item: Item) {
     return [`уровень ${item.armorLevel}`, `прочность +${item.maxDurability} к общему максимуму`].join(' · ');
   if (item.type === 'equipment')
     return `слоты S/M/L: ${item.providedSlots.S}/${item.providedSlots.M}/${item.providedSlots.L}`;
-  return item.type === 'misc' ? (item.details ?? '') : '';
+  return '';
 }
 
 const newItem = (type: Item['type']): Item => {
@@ -33,7 +40,7 @@ const newItem = (type: Item['type']): Item => {
         ? { ...base, type, providedSlots: { S: 0, M: 0, L: 0 } }
         : type === 'consumable'
           ? { ...base, type, size: 'S', location: 'stored', resources: { calories: 0, elementsG: 0, stabilitMg: 0 } }
-          : { ...base, type, size: 'S', location: 'stored', details: '' };
+          : { ...base, type, size: 'S', location: 'stored', quantity: 1 };
 };
 export function InventoryScreen({
   character,
@@ -84,13 +91,14 @@ export function InventoryScreen({
     if (draft.type === 'weapon') {
       const parts = rangeText.trim() ? rangeText.split('-').map((part) => part.trim()) : [];
       const ranges = parts.map(Number);
-      if (parts.some((part) => !part) || ranges.some((range) => !Number.isFinite(range) || range < 0)) {
+      const usesAmmo = Boolean(draft.ammo && draft.ammo.max > 0);
+      if (usesAmmo && (parts.some((part) => !part) || ranges.some((range) => !Number.isFinite(range) || range < 0))) {
         setDraftError('Укажите дистанции числами через дефис, например 10-12-14.');
         return;
       }
       savedDraft = {
         ...draft,
-        ranges,
+        ranges: usesAmmo ? ranges : undefined,
         size: draft.size ?? 'S',
         location: 'stored',
         ...(newDraft && draft.ammo ? { ammo: { ...draft.ammo, current: draft.ammo.max } } : {}),
@@ -104,7 +112,16 @@ export function InventoryScreen({
     setNewDraft(false);
   };
   const consume = (item: Extract<Item, { type: 'consumable' }>) => {
+    if ((item.quantity ?? 1) === 0) return;
     const result = consumeItem(character, item.id);
+    if (!result.success) {
+      window.alert(result.reason);
+      return;
+    }
+    updateCharacter(() => result.character);
+  };
+  const reload = (item: Extract<Item, { type: 'weapon' }>) => {
+    const result = reloadWeapon(character, item.id);
     if (!result.success) {
       window.alert(result.reason);
       return;
@@ -221,10 +238,10 @@ export function InventoryScreen({
                 Количество
                 <NumericInput
                   type="number"
-                  min="1"
+                  min="0"
                   step="1"
                   value={draft.quantity ?? 1}
-                  onChange={(e) => patchDraft({ quantity: Math.max(1, Math.trunc(Number(e.target.value) || 1)) })}
+                  onChange={(e) => patchDraft({ quantity: Math.max(0, Math.trunc(Number(e.target.value) || 0)) })}
                 />
               </label>
             )}
@@ -271,17 +288,19 @@ export function InventoryScreen({
                     onChange={(e) => patchDraft({ armorPenetration: Number(e.target.value) })}
                   />
                 </label>
-                <label>
-                  Дистанции через дефис (например, 10-12-14 или 4-10)
-                  <input
-                    inputMode="numeric"
-                    value={rangeText}
-                    onChange={(e) => {
-                      setRangeText(e.target.value);
-                      setDraftError('');
-                    }}
-                  />
-                </label>
+                {draft.ammo && draft.ammo.max > 0 && (
+                  <label>
+                    Дистанции через дефис (например, 10-12-14 или 4-10)
+                    <input
+                      inputMode="numeric"
+                      value={rangeText}
+                      onChange={(e) => {
+                        setRangeText(e.target.value);
+                        setDraftError('');
+                      }}
+                    />
+                  </label>
+                )}
                 {draft.ammo ? (
                   <>
                     <label>
@@ -408,14 +427,57 @@ export function InventoryScreen({
                 </label>
               </>
             )}
-            {draft.type === 'misc' && (
-              <>
-                <label>
-                  Сведения
-                  <input value={draft.details ?? ''} onChange={(e) => patchDraft({ details: e.target.value })} />
-                </label>
-              </>
-            )}
+            <fieldset className="item-traits">
+              <legend>Трейты предмета (описательные)</legend>
+              {(draft.traits ?? []).map((trait, index) => (
+                <div className="item-trait-editor" key={trait.id}>
+                  <label>
+                    Название трейта
+                    <input
+                      value={trait.name}
+                      onChange={(e) =>
+                        patchDraft({
+                          traits: (draft.traits ?? []).map((entry, i) =>
+                            i === index ? { ...entry, name: e.target.value } : entry,
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Описание трейта
+                    <textarea
+                      rows={2}
+                      value={trait.description}
+                      onChange={(e) =>
+                        patchDraft({
+                          traits: (draft.traits ?? []).map((entry, i) =>
+                            i === index ? { ...entry, description: e.target.value } : entry,
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="text-action danger"
+                    onClick={() => patchDraft({ traits: (draft.traits ?? []).filter((_, i) => i !== index) })}
+                  >
+                    Удалить трейт
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="text-action"
+                onClick={() => {
+                  const trait: Trait = { id: crypto.randomUUID(), name: '', description: '', type: 'descriptive' };
+                  patchDraft({ traits: [...(draft.traits ?? []), trait] });
+                }}
+              >
+                Добавить трейт
+              </button>
+            </fieldset>
           </div>
           {draftError && (
             <p className="error-note" role="alert">
@@ -465,10 +527,16 @@ export function InventoryScreen({
                     <p>
                       {itemTypeLabel(item)}
                       {item.size ? ` · ${item.size}` : ' · без слота'}
-                      {item.quantity && item.quantity > 1 ? ` · количество: ${item.quantity}` : ''}
+                      {item.type === 'consumable' || item.type === 'misc' ? ` · количество: ${item.quantity ?? 1}` : ''}
                       {item.description ? ` · ${item.description}` : ''}
                     </p>
                     {itemStatSummary(item) && <p className="muted">{itemStatSummary(item)}</p>}
+                    {item.traits?.map((trait) => (
+                      <p className="muted" key={trait.id}>
+                        <strong>{trait.name}</strong>
+                        {trait.description ? ` · ${trait.description}` : ''}
+                      </p>
+                    ))}
                     {Object.values(deriveItemStats(character, item.id, [...statRegistry]))
                       .filter((result) => result.sources.length > 0)
                       .map((result) => (
@@ -479,7 +547,7 @@ export function InventoryScreen({
                             .join('; ')}
                         </p>
                       ))}
-                    {item.type === 'consumable' && (
+                    {item.type === 'consumable' && !item.ammunitionType && (
                       <p>
                         +{item.resources.calories} ккал · +{item.resources.elementsG} г · +{item.resources.stabilitMg}{' '}
                         мг
@@ -488,10 +556,28 @@ export function InventoryScreen({
                   </div>
                   <div className="inventory-item-controls">
                     <div className="item-actions">
-                      {item.type === 'consumable' && (
-                        <button className="text-action" onClick={() => consume(item)}>
+                      {item.type === 'consumable' && !item.ammunitionType && (
+                        <button
+                          className="text-action"
+                          disabled={(item.quantity ?? 1) === 0}
+                          onClick={() => consume(item)}
+                        >
                           Использовать
                         </button>
+                      )}
+                      {item.type === 'weapon' && item.ammo && item.ammo.max > 0 && (
+                        <>
+                          <button
+                            className="text-action"
+                            disabled={item.ammo.current === 0}
+                            onClick={() => updateCharacter((current) => fireWeapon(current, item.id))}
+                          >
+                            Выстрелить
+                          </button>
+                          <button className="text-action" disabled={item.ammo.current > 0} onClick={() => reload(item)}>
+                            Перезарядить
+                          </button>
+                        </>
                       )}
                       <button
                         className="text-action"
@@ -525,13 +611,13 @@ export function InventoryScreen({
                         Удалить
                       </button>
                     </div>
-                    {item.type === 'consumable' && (
+                    {(item.type === 'consumable' || item.type === 'misc') && (
                       <div className="consumable-quantity" aria-label={`Количество: ${item.quantity ?? 1}`}>
                         <button
                           className="text-action"
                           aria-label={`Уменьшить количество ${item.name}`}
-                          disabled={(item.quantity ?? 1) <= 1}
-                          onClick={() => updateCharacter((current) => adjustConsumableQuantity(current, item.id, -1))}
+                          disabled={(item.quantity ?? 1) <= 0}
+                          onClick={() => updateCharacter((current) => adjustStackQuantity(current, item.id, -1))}
                         >
                           −
                         </button>
@@ -539,7 +625,7 @@ export function InventoryScreen({
                         <button
                           className="text-action"
                           aria-label={`Увеличить количество ${item.name}`}
-                          onClick={() => updateCharacter((current) => adjustConsumableQuantity(current, item.id, 1))}
+                          onClick={() => updateCharacter((current) => adjustStackQuantity(current, item.id, 1))}
                         >
                           ＋
                         </button>

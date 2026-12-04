@@ -42,7 +42,12 @@ const baseItem = {
   description: z.string(),
   size: z.enum(['S', 'M', 'L']).nullable(),
   location: z.enum(['stored', 'equipped', 'slotless']),
-  quantity: z.number().int().positive().optional(),
+  quantity: z.number().int().nonnegative().optional(),
+  traits: z
+    .array(
+      z.object({ id, name: z.string(), description: z.string(), deprecated, type: z.literal('descriptive') }).strict(),
+    )
+    .optional(),
   notes: z.string().optional(),
 };
 const item = z.discriminatedUnion('type', [
@@ -73,8 +78,15 @@ const item = z.discriminatedUnion('type', [
     })
     .strict(),
   z.object({ ...baseItem, type: z.literal('equipment'), providedSlots: capacity }).strict(),
-  z.object({ ...baseItem, type: z.literal('consumable'), resources: consumableResources }).strict(),
-  z.object({ ...baseItem, type: z.literal('misc'), details: z.string().optional() }).strict(),
+  z
+    .object({
+      ...baseItem,
+      type: z.literal('consumable'),
+      resources: consumableResources,
+      ammunitionType: z.string().optional(),
+    })
+    .strict(),
+  z.object({ ...baseItem, type: z.literal('misc') }).strict(),
 ]);
 const skillBase = {
   id,
