@@ -1,39 +1,21 @@
 import { useState } from 'react';
-import type { Character, SpeciesDefinition } from '../../domain/types';
-import {
-  replaceImportedCharacter,
-  changeSpecies,
-  setMaximumHp,
-  setTritBalance,
-  updateHealth,
-  updateProfile,
-} from '../../application/commands';
+import type { Character } from '../../domain/types';
+import { replaceImportedCharacter, setTritBalance, updateProfile } from '../../application/commands';
 
 export function ProfileScreen({
   character,
   updateCharacter,
-  species,
   prepareImport,
   onExport,
 }: {
   character: Character;
   updateCharacter: (fn: (current: Character) => Character) => void;
-  species: readonly SpeciesDefinition[];
   prepareImport: (file: File) => Promise<{ success: true; character: Character } | { success: false; error: string }>;
   onExport: (character: Character) => void;
 }) {
   const [importError, setImportError] = useState('');
   const field = (key: keyof Character['profile'], value: string | number | null | string[]) =>
     updateCharacter((current) => {
-      if (key === 'speciesId' && typeof value === 'string') {
-        const selected = species.find((entry) => entry.id === value);
-        if (selected)
-          return changeSpecies(
-            current,
-            selected,
-            species.find((entry) => entry.id === current.profile.speciesId),
-          );
-      }
       return updateProfile(current, { [key]: value });
     });
   const handleFile = async (file?: File) => {
@@ -71,24 +53,6 @@ export function ProfileScreen({
             />
           </label>
           <label>
-            Вид
-            <select value={character.profile.speciesId} onChange={(e) => field('speciesId', e.target.value)}>
-              {species.map((entry) => (
-                <option key={entry.id} value={entry.id}>
-                  {entry.name}
-                </option>
-              ))}
-            </select>
-            <small>
-              При смене вида врождённые гены, импланты и расовое состояние заменяются; остальные модификации и запасы
-              сохраняются.
-            </small>
-          </label>
-          <label>
-            Роль
-            <input value={character.profile.role} onChange={(e) => field('role', e.target.value)} />
-          </label>
-          <label>
             Черты характера <small>Введите через запятую</small>
             <input
               value={character.profile.personality.join(', ')}
@@ -123,49 +87,6 @@ export function ProfileScreen({
               type="number"
               value={character.trits}
               onChange={(e) => updateCharacter((current) => setTritBalance(current, Number(e.target.value)))}
-            />
-          </label>
-        </div>
-      </section>
-      <section className="panel">
-        <div className="eyebrow">ЗДОРОВЬЕ И СОСТОЯНИЕ</div>
-        <h2>Здоровье</h2>
-        <div className="profile-editor">
-          <label>
-            Текущие HP
-            <NumericInput
-              type="number"
-              min="0"
-              max={character.health.maxHp}
-              value={character.health.currentHp}
-              onChange={(e) =>
-                updateCharacter((current) => updateHealth(current, { currentHp: Number(e.target.value) }))
-              }
-            />
-          </label>
-          <label>
-            Максимум HP
-            <NumericInput
-              type="number"
-              min="0"
-              value={character.health.maxHp}
-              onChange={(e) => updateCharacter((current) => setMaximumHp(current, Number(e.target.value)))}
-            />
-          </label>
-          <label>
-            Статус
-            <input
-              value={character.health.status}
-              onChange={(e) => updateCharacter((current) => updateHealth(current, { status: e.target.value }))}
-            />
-          </label>
-          <p>{character.health.critical ? 'Критическое состояние' : 'Состояние стабильное'}</p>
-          <label className="span-all">
-            Заметки о здоровье
-            <textarea
-              rows={3}
-              value={character.health.notes}
-              onChange={(e) => updateCharacter((current) => updateHealth(current, { notes: e.target.value }))}
             />
           </label>
         </div>

@@ -171,7 +171,6 @@ export default function App() {
         <ProfileScreen
           character={character}
           updateCharacter={(fn) => void commitCharacter(fn)}
-          species={species}
           prepareImport={prepareImport}
           onExport={persistence.exportCharacter}
         />

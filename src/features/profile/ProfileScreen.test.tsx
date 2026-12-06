@@ -19,7 +19,6 @@ const initialCharacter = characterFactory({
   selectedImplant: null,
   neurocomputer: false,
 });
-const species = catalogSet.species;
 
 function ProfileHarness({ onExport = vi.fn() }: { onExport?: (character: Character) => void } = {}) {
   const [character, setCharacter] = useState<Character>(initialCharacter);
@@ -29,7 +28,6 @@ function ProfileHarness({ onExport = vi.fn() }: { onExport?: (character: Charact
       <ProfileScreen
         character={character}
         updateCharacter={(change) => setCharacter((current) => change(current))}
-        species={species}
         prepareImport={async () => ({ success: false, error: 'Ошибка теста' })}
         onExport={onExport}
       />
@@ -48,18 +46,12 @@ describe('ProfileScreen', () => {
     expect(onExport).toHaveBeenCalledWith(initialCharacter);
   });
 
-  it('replaces innate species mechanics while preserving resources', async () => {
-    const user = userEvent.setup();
+  it('keeps role, species changes, and health controls out of the profile', () => {
     render(<ProfileHarness />);
 
-    const speciesSelect = screen.getByLabelText(/^Вид/);
-    await user.selectOptions(speciesSelect, 'cosmopolitan');
-
-    expect((speciesSelect as HTMLSelectElement).value).toBe('cosmopolitan');
-    expect(screen.getByText(/При смене вида врождённые гены/)).toBeTruthy();
-    const updated = JSON.parse(screen.getByLabelText('Состояние персонажа').textContent ?? 'null') as Character;
-    expect(updated.geneIds).toEqual(catalogSet.species.find((entry) => entry.id === 'cosmopolitan')!.innateGeneIds);
-    expect(updated.geneIds).not.toEqual(initialCharacter.geneIds);
-    expect(updated.resources).toEqual(initialCharacter.resources);
+    expect(screen.queryByLabelText('Роль')).toBeNull();
+    expect(screen.queryByLabelText('Вид')).toBeNull();
+    expect(screen.queryByText('Здоровье')).toBeNull();
+    expect(screen.queryByLabelText('Текущие HP')).toBeNull();
   });
 });
